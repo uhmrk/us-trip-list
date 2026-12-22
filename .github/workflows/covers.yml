@@ -4,7 +4,7 @@ permissions: {contents: write}
 jobs:
   search:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pillow && python search/covers.py
