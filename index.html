@@ -25,6 +25,8 @@ ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line)}
 label{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer}
 input{flex:none;width:24px;height:24px;margin:0;accent-color:#8a1f3f}
 b{display:block;font-weight:600}small{font-size:15px;color:var(--soft)}
+li{display:flex;align-items:center;gap:12px}li label{flex:1;min-width:0}
+.pic{flex:none;width:60px;height:60px;border-radius:12px;background:var(--field) center/cover}
 .done b{font-weight:400;color:var(--soft);text-decoration:line-through}
 footer{padding-block:28px;color:var(--soft);font-size:15px}
 </style>
@@ -33,23 +35,29 @@ footer{padding-block:28px;color:var(--soft);font-size:15px}
 <header><div class="w"><h1>US trip</h1><p id="sum">Loading the list</p></div></header>
 <nav aria-label="Areas"><div class="w" id="nav"></div></nav>
 <main class="w" id="list"></main>
-<footer class="w">Ticks are saved on this device.</footer>
+<footer class="w">Ticks are saved on this device. Photos: Wikipedia.</footer>
 <script>
 // Everything shown here comes from list.json. Change that file, not this one.
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let ticks={},areas=[];try{ticks=JSON.parse(localStorage.getItem('ticks'))||{}}catch(e){}
 const done=i=>ticks[i.id]??!!i.done;
 const near=q=>q?`<a class="near" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('things to do near '+q)}">Nearby</a>`:'';
-const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label></li>`;
+const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label>${i.wiki?`<a class="pic" data-w="${esc(i.wiki)}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(i.wiki.replace(/ /g,'_'))}" aria-label="Photo and article: ${esc(i.name)}"></a>`:''}</li>`;
 const groups=a=>{const z=a.zones||[],g=z.map(z=>({...z,items:a.items.filter(i=>i.zone===z.id)})),rest=a.items.filter(i=>!z.some(z=>z.id===i.zone));
   if(rest.length)g.push({name:z.length?'Elsewhere':'',items:rest});return g.filter(g=>g.items.length)};
 const paint=()=>{let all=0,left=0;for(const a of areas){let n=0;for(const i of a.items){const on=done(i);n+=!on;const r=$('r-'+i.id);r.className=on?'done':'';r.querySelector('input').checked=on}
   $(a.id).querySelector('.n').textContent=n?n+' left':'All done';if(a.id!=='buy'){all+=a.items.length;left+=n}}
   $('sum').textContent=`${all-left} of ${all} places done`};
 $('list').onchange=e=>{ticks[e.target.value]=e.target.checked;try{localStorage.setItem('ticks',JSON.stringify(ticks))}catch(x){}paint()};
-fetch('/list.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{areas=d.areas;
+// Photos come from Wikipedia, by the "wiki" title of each place. A tap opens the article.
+const photos=async()=>{const els=[...document.querySelectorAll('.pic')],all=[...new Set(els.map(e=>e.dataset.w))];
+  for(let k=0;k<all.length;k+=50)try{const q=(await(await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=240&pilimit=50&titles='+encodeURIComponent(all.slice(k,k+50).join('|')))).json()).query;
+    const to=Object.fromEntries((q.redirects||[]).map(x=>[x.from,x.to])),src=Object.fromEntries(q.pages.map(p=>[p.title,p.thumbnail?.source]));
+    for(const e of els){const u=src[to[e.dataset.w]??e.dataset.w];if(u)e.style.backgroundImage=`url("${u}")`}}catch(e){}
+  for(const e of els)if(!e.style.backgroundImage)e.remove()};
+fetch('list.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{areas=d.areas;
   $('nav').innerHTML=areas.map(a=>`<a href="#${esc(a.id)}">${esc(a.tab)}</a>`).join('');
-  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${near(a.near)}${groups(a).map(g=>(g.name?`<div class="zone"><h3>${esc(g.name)}</h3>${near(g.near)}</div>`:'')+`<ul>${g.items.map(row).join('')}</ul>`).join('')}</section>`).join('');paint()})
+  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${near(a.near)}${groups(a).map(g=>(g.name?`<div class="zone"><h3>${esc(g.name)}</h3>${near(g.near)}</div>`:'')+`<ul>${g.items.map(row).join('')}</ul>`).join('')}</section>`).join('');paint();photos()})
   .catch(()=>{$('sum').textContent='The list could not load. Reload the page to try again.'});
 </script>
 </body>
