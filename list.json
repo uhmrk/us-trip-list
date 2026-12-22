@@ -87,7 +87,7 @@
 ]},
 {"id":"buy","cover":"Christmas market lights over the stalls at night in Salzburg (December 2026).jpg","name":"To buy","tab":"To buy","zones":[{"id":"fun","name":"Fun for me"},{"id":"gear","name":"Gear for me"},{"id":"wear","name":"Clothes for me"},{"id":"teach","name":"Teacher gifts"},{"id":"gifts","name":"Other gifts"},{"id":"pods","name":"AirPods care"}],"items":[
 {"id":"buy-tonys","name":"Tony’s bars","short":"Tony's bars","zone":"fun","photo":"Tony's Chocolonely 01.jpg"},
-{"id":"buy-doom","name":"Doctor Doom LEGO","note":"The bust, or another cool set","zone":"fun","photo":"Lego Color Bricks.jpg"},
+{"id":"buy-doom","name":"Doctor Doom LEGO","note":"Bust, or a cool set","zone":"fun","photo":"Lego Color Bricks.jpg"},
 {"id":"buy-aimerch","name":"AI merch","note":"If you find any","zone":"fun","wiki":"T-shirt"},
 {"id":"buy-owala","name":"Black Owala FreeSip Sway","short":"Black Owala, 1 L","note":"Around 1 L","zone":"gear","photo":"Metal Water Bottles.jpeg"},
 {"id":"buy-powerbank","name":"Magnetic power bank","short":"Slim power bank","note":"Super thin","zone":"gear","photo":"2023 Powerbank Green Cell PowerPlay 20 (2).jpg"},
