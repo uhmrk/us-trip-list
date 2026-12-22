@@ -61,10 +61,13 @@ print(len(have), "of", len(keep), "pictures")
 # w/ holds the light copies for the widget: just the pixels that it shows, so that a tap is quick.
 os.makedirs("w", exist_ok=True)
 small = {f"w/{n}.jpg": (f"pics/{n}.jpg", (120, 120), 72) for n in have}
-small |= {f"w/cover-{f[:-4]}.jpg": ("covers/" + f, (684, 300), 62) for f in os.listdir("covers") if f.endswith(".jpg")}
+small |= {f"w/cover-{f[:-4]}.jpg": ("covers/" + f, (684, 220), 60) for f in os.listdir("covers") if f.endswith(".jpg")}
 for out, (src, size, q) in small.items():
     if not os.path.exists(out) or os.environ.get("REDO"):
-        Image.open(src).convert("RGB").resize(size, Image.LANCZOS).save(out, quality=q, optimize=True)
+        im = Image.open(src).convert("RGB")
+        if "cover-" in out:   # the widget shows only the upper part, the rest is behind the fade
+            im = im.crop((0, 0, im.width, im.height * 11 // 15))
+        im.resize(size, Image.LANCZOS).save(out, quality=q, optimize=True)
 for f in os.listdir("w"):
     if f.endswith(".jpg") and "w/" + f not in small:
         os.remove("w/" + f)
