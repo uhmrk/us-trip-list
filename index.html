@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#24071a">
+<meta name="theme-color" content="#1f2e40">
 <title>US trip</title>
 <style>
-/* The same sky as the widget: night, day, and a glow around sunrise and sunset. */
-:root{--a:#24071a;--b:#330a22;--c:#511230;--ink:#fff;--soft:#ffffffd9;--fill:#ffc2cf24;--panel:#ffc2cf1a;--line:#ffffff1f;--gold:#ffd2be;color-scheme:dark}
-:root.day{--a:#741836;--b:#8b2443;--c:#a03654}:root.glow{--a:#33091c;--b:#6e1a33;--c:#a3433f}
+/* The same evening blue as the widget: pale sky by day, deep blue by night, and a warm edge around sunrise and sunset. */
+:root{--a:#1f2e40;--b:#2a3d54;--c:#38506e;--ink:#edf3f9;--soft:#c6d5e4;--fill:#ffffff1f;--panel:#ffffff14;--line:#ffffff24;--gold:#f3cdb4;--on:#24364a;--sel:#f9e2d2;--onsel:#24364a;color-scheme:dark}
+:root.day{--a:#e6eef5;--b:#d8e3ed;--c:#c9d8e6;--ink:#22354a;--soft:#465d74;--fill:#ffffffa6;--panel:#ffffff80;--line:#22354a24;--gold:#3c5f84;--on:#fff;--sel:#3c5f84;--onsel:#fff;color-scheme:light}
+:root.glow{--a:#31435f;--b:#48506a;--c:#5f5470}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--a)}
 body{margin:0;color:var(--ink);font:17px/1.35 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;min-height:100vh}
@@ -22,13 +23,17 @@ header{padding:max(28px,env(safe-area-inset-top)) 0 16px}
 .bar{height:6px;border-radius:3px;background:var(--line);margin:18px 4px 8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 #sum{margin:0 4px 16px;font-size:15px;color:var(--soft)}
-.ask{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;background:var(--gold);color:#4a0d22;font-weight:700;text-decoration:none}
-nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--b) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.ask{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;background:var(--gold);color:var(--on);font-weight:700;text-decoration:none}
+nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--a) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 nav .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none;scroll-behavior:smooth}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--fill);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;transition:background .25s,color .25s,transform .15s}
-nav a.on{background:#fff1ec;color:#5a1029}
+nav a.on{background:var(--sel);color:var(--onsel)}
 nav a:active,.near:active,.ask:active,.pic:active{transform:scale(.95)}
-section{padding-top:24px}
+section{position:relative;padding-top:24px}
+/* The wide picture of the city. It fades into the ground, so it has no edge. */
+section.has{padding-top:182px;margin-top:20px}
+.cover{position:absolute;top:0;left:50%;width:100vw;max-width:1026px;height:230px;transform:translateX(-50%);background:center top/cover;-webkit-mask:linear-gradient(#0000,#000 14%,#000 38%,#0009 62%,#0002 84%,#0000);mask:linear-gradient(#0000,#000 14%,#000 38%,#0009 62%,#0002 84%,#0000)}
+.has>:not(.cover){position:relative}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-inline:4px;margin-bottom:12px}
 h2{font-size:28px;line-height:1.1;margin:0}h3{font-size:18px;margin:0}
 .n{color:var(--gold);font-weight:600}
@@ -39,7 +44,7 @@ h2{font-size:28px;line-height:1.1;margin:0}h3{font-size:18px;margin:0}
 ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:12px}li+li{border-top:1px solid var(--line)}
 label{flex:1;min-width:0;display:flex;gap:14px;align-items:center;min-height:60px;padding:10px 0;cursor:pointer}
 input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:50%;display:grid;place-content:center;cursor:pointer;transition:background .2s,border-color .2s}
-input::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid #4a0d22;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+input::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 input:checked{background:var(--gold);border-color:var(--gold)}input:checked::after{transform:rotate(45deg) scale(1)}
 label span{transition:opacity .25s}label b{display:block;font-weight:600}small{display:block;font-size:15px;color:var(--soft)}
 .done span{opacity:.72}.done b{font-weight:400;text-decoration:line-through}
@@ -107,7 +112,7 @@ const watch=()=>{const tabs=[...$('nav').children],set=()=>{let on=areas[0]?.id;
   const io=new IntersectionObserver(s=>{for(const x of s)if(x.isIntersecting){io.unobserve(x.target);x.target.classList.add('rise')}});document.querySelectorAll('.card').forEach(c=>io.observe(c))};
 fetch('list.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{areas=d.areas;
   $('nav').innerHTML=areas.map(a=>`<a href="#${esc(a.id)}">${esc(a.tab)}</a>`).join('');
-  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${groups(a).map(card).join('')}</section>`).join('');paint();watch();photos();sync()})
+  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"${a.cover?' class="has"':''}>${a.cover?`<a class="cover" style="background-image:url('covers/${esc(a.id)}.jpg')" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(a.cover.replace(/ /g,'_')).replace(/'/g,'%27')}" aria-label="Photo of ${esc(a.name)} and its source"></a>`:''}<div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${groups(a).map(card).join('')}</section>`).join('');paint();watch();photos();sync()})
   .catch(()=>{$('sum').textContent='The list could not load. Reload the page to try again.'});
 </script>
 </body>

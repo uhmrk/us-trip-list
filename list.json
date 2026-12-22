@@ -1,5 +1,5 @@
 {"areas":[
-{"id":"dc","at":[38.9,-77.04],"name":"Washington","tab":"D.C.","zones":[{"id":"mall","name":"National Mall","near":"National Mall, Washington DC"},{"id":"hill","name":"Capitol Hill","near":"Capitol Hill, Washington DC"},{"id":"river","name":"By the Potomac","near":"Georgetown, Washington DC"},{"id":"tysons","name":"Tysons & Dulles","near":"Tysons, Virginia"}],"items":[
+{"id":"dc","cover":"US Capitol west side.JPG","at":[38.9,-77.04],"name":"Washington","tab":"D.C.","zones":[{"id":"mall","name":"National Mall","near":"National Mall, Washington DC"},{"id":"hill","name":"Capitol Hill","near":"Capitol Hill, Washington DC"},{"id":"river","name":"By the Potomac","near":"Georgetown, Washington DC"},{"id":"tysons","name":"Tysons & Dulles","near":"Tysons, Virginia"}],"items":[
 {"id":"airspace","name":"National Air and Space Museum","short":"Air & Space Museum","note":"On the Mall, for Apollo 11 and the Wright Flyer","zone":"mall","wiki":"National Air and Space Museum"},
 {"id":"archives","name":"National Archives","note":"The original Declaration","zone":"mall","wiki":"National Archives Building"},
 {"id":"nathist","name":"Natural History Museum","short":"Natural History","zone":"mall","wiki":"National Museum of Natural History"},
@@ -16,7 +16,7 @@
 {"id":"tysonsapple","name":"Apple Tysons","short":"Apple Tysons","note":"The first Apple Store ever opened","zone":"tysons","wiki":"Tysons Corner Center"},
 {"id":"hazy","name":"Udvar-Hazy main museum","short":"Udvar-Hazy museum","zone":"tysons","done":true,"wiki":"Space Shuttle Discovery"}
 ]},
-{"id":"philly","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
+{"id":"philly","cover":"A301, City skyline from Schuylkill River, Philadelphia, Pennsylvania, USA, 2010.JPG","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
 {"id":"oldcity","name":"Old City","note":"If you’re already there","zone":"old","wiki":"Old City, Philadelphia"},
 {"id":"indhall","name":"Independence Hall","note":"If you’re already there","zone":"old","wiki":"Independence Hall"},
 {"id":"bell","name":"Liberty Bell","note":"If you’re already there","zone":"old","wiki":"Liberty Bell"},
@@ -27,13 +27,13 @@
 {"id":"battleship","name":"Battleship New Jersey","note":"Camden","zone":"far","wiki":"USS New Jersey (BB-62)"},
 {"id":"kop","name":"King of Prussia mall","note":"This or American Dream, no need for both","zone":"far","wiki":"King of Prussia (mall)"}
 ]},
-{"id":"snow","at":[41.05,-75.35],"name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
+{"id":"snow","cover":"Snow covered mountains in Keystone Ski Resort (Unsplash).jpg","at":[41.05,-75.35],"name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
 {"id":"lodge","name":"Cozy lodge night","note":"Poconos, or somewhere else with the same feel","photo":"Log house in Anchorage Alaska sits up in deep crisp snow, around Christmas.jpg"},
 {"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","wiki":"Ski resort"},
 {"id":"outlets","name":"Pocono Premium Outlets","short":"Pocono Outlets","photo":"Woodbury Common Premium Outlets Hudson Valley District.jpg"},
 {"id":"mohegan","name":"Mohegan Pennsylvania","wiki":"Mohegan Pennsylvania"}
 ]},
-{"id":"niagara","at":[43.08,-79.07],"name":"Niagara","tab":"Niagara","near":"Niagara Falls, New York","items":[
+{"id":"niagara","cover":"American Falls Niagara Falls USA from Skylon Tower on 2002-05-28.png","at":[43.08,-79.07],"name":"Niagara","tab":"Niagara","near":"Niagara Falls, New York","items":[
 {"id":"fallspark","name":"Niagara Falls State Park","wiki":"Niagara Falls State Park"},
 {"id":"tower","name":"Observation Tower","wiki":"Prospect Point Park observation tower"},
 {"id":"tesla","name":"Tesla Monument","note":"Goat Island","photo":"Statue of Nikola Tesla in Niagara Falls State Park.jpg"},
@@ -41,7 +41,7 @@
 {"id":"vista","name":"Niagara Power Vista","note":"If time allows","wiki":"Robert Moses Niagara Power Plant"},
 {"id":"cave","name":"Cave of the Winds","note":"Only if it’s open and conditions work","wiki":"Bridal Veil Falls (Niagara Falls)"}
 ]},
-{"id":"nyc","at":[40.75,-73.98],"name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
+{"id":"nyc","cover":"View of Empire State Building from Rockefeller Center New York City dllu.jpg","at":[40.75,-73.98],"name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
 {"id":"timessq","name":"Times Square","zone":"ts","wiki":"Times Square"},
 {"id":"broadway","name":"Broadway","short":"Broadway show","note":"If a show fits","zone":"ts","wiki":"Broadway theatre"},
 {"id":"hershey","name":"Hershey’s Chocolate World","short":"Hershey's World","zone":"ts","photo":"Hershey Store in Times Square.tif"},
@@ -70,7 +70,7 @@
 {"id":"b99","name":"Brooklyn Nine-Nine precinct","short":"Nine-Nine precinct","note":"Exterior","zone":"out","photo":"Parade Grounds td (2019-10-02) 019.jpg"},
 {"id":"dream","name":"American Dream","short":"American Dream, NJ","note":"New Jersey: Hot Topic, indoor rides and skiing","zone":"out","wiki":"American Dream Meadowlands"}
 ]},
-{"id":"nearby","name":"Chains","tab":"Chains","zones":[{"id":"shops","name":"Shops"},{"id":"food","name":"Food"},{"id":"fun","name":"Arcades"}],"items":[
+{"id":"nearby","cover":"North atrium Westfield Chermside shopping mall Gympie Road Chermside P1140314.jpg","name":"Chains","tab":"Chains","zones":[{"id":"shops","name":"Shops"},{"id":"food","name":"Food"},{"id":"fun","name":"Arcades"}],"items":[
 {"id":"airpods","name":"Get AirPods checked","short":"AirPods check","note":"Any Apple Store","zone":"shops","photo":"AirPods Pro 3 with case.jpg"},
 {"id":"tysonslego","name":"LEGO store","note":"Any branch. Fifth Avenue is the special one","zone":"shops","photo":"Mall of America 33 - LEGO store.jpg"},
 {"id":"microcenter","name":"Micro Center","note":"Branches around DC, Philly and NYC","zone":"shops","photo":"Micro Center CIMG0781.JPG"},
@@ -84,7 +84,7 @@
 {"id":"round1","name":"Round1 arcade","note":"Any branch. There’s one in central Philly","zone":"fun","photo":"ROUND1 STADIUM Joto-Hanaten store.jpg"},
 {"id":"dnb","name":"Dave & Buster’s","short":"Dave & Buster's","zone":"fun","note":"Any branch. There’s one in Times Square","photo":"New York at night (7397110460).jpg"}
 ]},
-{"id":"buy","name":"To buy","tab":"To buy","zones":[{"id":"sweets","name":"Sweets & gifts"},{"id":"me","name":"For me"},{"id":"pods","name":"AirPods care"}],"items":[
+{"id":"buy","cover":"Christmas market lights over the stalls at night in Salzburg (December 2026).jpg","name":"To buy","tab":"To buy","zones":[{"id":"sweets","name":"Sweets & gifts"},{"id":"me","name":"For me"},{"id":"pods","name":"AirPods care"}],"items":[
 {"id":"buy-tonys","name":"Tony’s bars","short":"Tony's bars","zone":"sweets","photo":"Tony's Chocolonely 01.jpg"},
 {"id":"buy-hersheybar","name":"Hershey’s bar","short":"Hershey's bar, teacher","note":"For one teacher","zone":"sweets","photo":"Hersheys Bar with Chocolate Bloom.jpg"},
 {"id":"buy-kisses","name":"Big bag of Hershey’s Kisses","short":"Kisses bag, teacher","note":"For the other teacher","zone":"sweets","photo":"Hershey's Kisses and Cherry Cordial Creme Kisses.jpg"},
