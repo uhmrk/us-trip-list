@@ -57,3 +57,14 @@ for f in os.listdir("pics"):
 have = sorted(f[:-4] for f in os.listdir("pics") if f.endswith(".jpg"))
 json.dump(have, open("pics/index.json", "w"))
 print(len(have), "of", len(keep), "pictures")
+
+# w/ holds the light copies for the widget: just the pixels that it shows, so that a tap is quick.
+os.makedirs("w", exist_ok=True)
+small = {f"w/{n}.jpg": (f"pics/{n}.jpg", (120, 120), 72) for n in have}
+small |= {f"w/cover-{f[:-4]}.jpg": ("covers/" + f, (684, 300), 62) for f in os.listdir("covers") if f.endswith(".jpg")}
+for out, (src, size, q) in small.items():
+    if not os.path.exists(out) or os.environ.get("REDO"):
+        Image.open(src).convert("RGB").resize(size, Image.LANCZOS).save(out, quality=q, optimize=True)
+for f in os.listdir("w"):
+    if f.endswith(".jpg") and "w/" + f not in small:
+        os.remove("w/" + f)

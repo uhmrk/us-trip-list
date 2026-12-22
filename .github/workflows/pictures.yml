@@ -3,7 +3,7 @@ name: Pictures
 on:
   push:
     branches: [main]
-    paths: [list.json, .github/workflows/pictures.yml, .github/scripts/pictures.py]
+    paths: [list.json, "covers/**", .github/workflows/pictures.yml, .github/scripts/pictures.py]
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,10 +14,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - run: pip install --quiet pillow
       - run: python .github/scripts/pictures.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A pics
-          git diff --cached --quiet || { git commit -m "Update the pictures" && git pull --rebase && git push; }
+          git add -A pics w
+          if ! git diff --cached --quiet; then git commit -m "Update the pictures" && git pull --rebase && git push; fi
+          # The widget asks for the pictures by this version, so a phone can keep them for good.
+          V=$(git log -1 --format=%H -- 'w/*.jpg')
+          python -c "import json,os,sys; json.dump({'v': sys.argv[1], 'have': sorted(f[:-4] for f in os.listdir('w') if f.endswith('.jpg'))}, open('w/index.json', 'w'))" "$V"
+          git add w/index.json
+          git diff --cached --quiet || { git commit -m "Note the version of the pictures" && git pull --rebase && git push; }
