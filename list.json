@@ -47,6 +47,7 @@
 {"id":"hershey","name":"Hershey’s Chocolate World","short":"Hershey's World","zone":"ts","photo":"Hershey Store in Times Square.tif"},
 {"id":"mms","name":"M&M’S","short":"M&M'S","zone":"ts","photo":"NYC M&M'S Store Picture for the side.jpg"},
 {"id":"midtown","name":"Midtown Comics","zone":"ts","photo":"\"Comic Book Guys\", Belfast (October 2017) - geograph.org.uk - 5562210.jpg"},
+{"id":"empire","name":"Empire State Building","short":"Empire State","zone":"rock","wiki":"Empire State Building"},
 {"id":"rocktree","name":"Rockefeller Christmas Tree","short":"Rockefeller Tree","zone":"rock","wiki":"Rockefeller Center Christmas Tree"},
 {"id":"nintendo","name":"Nintendo New York","zone":"rock","wiki":"Nintendo New York"},
 {"id":"lego5","name":"LEGO flagship","short":"LEGO on Fifth Avenue","note":"Fifth Avenue","zone":"rock","photo":"Lego Store, Rockefeller Center (7175077586).jpg"},
