@@ -29,7 +29,7 @@
 ]},
 {"id":"snow","name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
 {"id":"lodge","name":"Cozy lodge night","note":"Poconos, or somewhere else with the same feel","photo":"Log house in Anchorage Alaska sits up in deep crisp snow, around Christmas.jpg"},
-{"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","wiki":"Skiing"},
+{"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","wiki":"Ski resort"},
 {"id":"outlets","name":"Pocono Premium Outlets","short":"Pocono Outlets","photo":"Woodbury Common Premium Outlets Hudson Valley District.jpg"},
 {"id":"mohegan","name":"Mohegan Pennsylvania","wiki":"Mohegan Pennsylvania"}
 ]},
