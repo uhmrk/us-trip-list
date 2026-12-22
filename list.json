@@ -1,5 +1,5 @@
 {"areas":[
-{"id":"dc","name":"Washington","tab":"D.C.","zones":[{"id":"mall","name":"National Mall","near":"National Mall, Washington DC"},{"id":"hill","name":"Capitol Hill","near":"Capitol Hill, Washington DC"},{"id":"river","name":"By the Potomac","near":"Georgetown, Washington DC"},{"id":"tysons","name":"Tysons & Dulles","near":"Tysons, Virginia"}],"items":[
+{"id":"dc","at":[38.9,-77.04],"name":"Washington","tab":"D.C.","zones":[{"id":"mall","name":"National Mall","near":"National Mall, Washington DC"},{"id":"hill","name":"Capitol Hill","near":"Capitol Hill, Washington DC"},{"id":"river","name":"By the Potomac","near":"Georgetown, Washington DC"},{"id":"tysons","name":"Tysons & Dulles","near":"Tysons, Virginia"}],"items":[
 {"id":"airspace","name":"National Air and Space Museum","short":"Air & Space Museum","note":"On the Mall, for Apollo 11 and the Wright Flyer","zone":"mall","wiki":"National Air and Space Museum"},
 {"id":"archives","name":"National Archives","note":"The original Declaration","zone":"mall","wiki":"National Archives Building"},
 {"id":"nathist","name":"Natural History Museum","short":"Natural History","zone":"mall","wiki":"National Museum of Natural History"},
@@ -16,7 +16,7 @@
 {"id":"tysonsapple","name":"Apple Tysons","short":"Apple Tysons","note":"The first Apple Store ever opened","zone":"tysons","wiki":"Tysons Corner Center"},
 {"id":"hazy","name":"Udvar-Hazy main museum","short":"Udvar-Hazy museum","zone":"tysons","done":true,"wiki":"Space Shuttle Discovery"}
 ]},
-{"id":"philly","name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
+{"id":"philly","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
 {"id":"oldcity","name":"Old City","note":"If you’re already there","zone":"old","wiki":"Old City, Philadelphia"},
 {"id":"indhall","name":"Independence Hall","note":"If you’re already there","zone":"old","wiki":"Independence Hall"},
 {"id":"bell","name":"Liberty Bell","note":"If you’re already there","zone":"old","wiki":"Liberty Bell"},
@@ -27,13 +27,13 @@
 {"id":"battleship","name":"Battleship New Jersey","note":"Camden","zone":"far","wiki":"USS New Jersey (BB-62)"},
 {"id":"kop","name":"King of Prussia mall","note":"This or American Dream, no need for both","zone":"far","wiki":"King of Prussia (mall)"}
 ]},
-{"id":"snow","name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
+{"id":"snow","at":[41.05,-75.35],"name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
 {"id":"lodge","name":"Cozy lodge night","note":"Poconos, or somewhere else with the same feel","photo":"Log house in Anchorage Alaska sits up in deep crisp snow, around Christmas.jpg"},
 {"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","wiki":"Ski resort"},
 {"id":"outlets","name":"Pocono Premium Outlets","short":"Pocono Outlets","photo":"Woodbury Common Premium Outlets Hudson Valley District.jpg"},
 {"id":"mohegan","name":"Mohegan Pennsylvania","wiki":"Mohegan Pennsylvania"}
 ]},
-{"id":"niagara","name":"Niagara","tab":"Niagara","near":"Niagara Falls, New York","items":[
+{"id":"niagara","at":[43.08,-79.07],"name":"Niagara","tab":"Niagara","near":"Niagara Falls, New York","items":[
 {"id":"fallspark","name":"Niagara Falls State Park","wiki":"Niagara Falls State Park"},
 {"id":"tower","name":"Observation Tower","wiki":"Prospect Point Park observation tower"},
 {"id":"tesla","name":"Tesla Monument","note":"Goat Island","photo":"Statue of Nikola Tesla in Niagara Falls State Park.jpg"},
@@ -41,7 +41,7 @@
 {"id":"vista","name":"Niagara Power Vista","note":"If time allows","wiki":"Robert Moses Niagara Power Plant"},
 {"id":"cave","name":"Cave of the Winds","note":"Only if it’s open and conditions work","wiki":"Bridal Veil Falls (Niagara Falls)"}
 ]},
-{"id":"nyc","name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
+{"id":"nyc","at":[40.75,-73.98],"name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
 {"id":"timessq","name":"Times Square","zone":"ts","wiki":"Times Square"},
 {"id":"broadway","name":"Broadway","short":"Broadway show","note":"If a show fits","zone":"ts","wiki":"Broadway theatre"},
 {"id":"hershey","name":"Hershey’s Chocolate World","short":"Hershey's World","zone":"ts","photo":"Hershey Store in Times Square.tif"},
