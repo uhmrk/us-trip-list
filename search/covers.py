@@ -1,27 +1,20 @@
 import io,json,time,urllib.parse,urllib.request
 from PIL import Image,ImageOps,ImageDraw
 UA={"User-Agent":"us-trip-list/1.0 (https://github.com/uhmrk/us-trip-list)"}
-Q={"dc":["Washington Monument Lincoln Memorial Capitol aerial skyline","Washington DC skyline sunset","United States Capitol dusk"],"philly":["Philadelphia skyline","Philadelphia skyline dusk","Center City Philadelphia skyline Schuylkill"],"snow":["Pocono Mountains winter snow","snowy forest mountains Pennsylvania winter","ski resort snow trees"],"niagara":["Niagara Falls panorama American Falls","Horseshoe Falls Niagara","Niagara Falls winter"],"nyc":["Manhattan skyline Empire State Building","New York City skyline dusk","Midtown Manhattan skyline"],"nearby":["shopping mall interior Christmas","shopping mall atrium","American strip mall dusk"],"buy":["Christmas market lights stalls","Christmas presents wrapped","Fifth Avenue Christmas shop windows"]}
 def get(u):
     time.sleep(2.5)
     for w in (30,60,90,120):
         try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
         except Exception as e:print(e,u[:110],flush=True);time.sleep(w)
-out={}
-for k,qs in Q.items():
-    c=[]
-    for q in qs:
-        r=get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="+urllib.parse.quote(q+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName&iiurlwidth=500")
-        n=0
-        for p in sorted(json.loads(r).get("query",{}).get("pages",[]),key=lambda p:p["index"]) if r else []:
-            i=p["imageinfo"][0]
-            if n<4 and i["width"]>1500 and 1.2<i["width"]/i["height"]<3.2 and p["title"] not in [x[0] for x in c]: c.append((p["title"],i["thumburl"],i["extmetadata"].get("LicenseShortName",{}).get("value")));n+=1
-    if not c:
-        print("nothing",k);out[k]=c;continue
-    row=Image.new("RGB",(4*300,((len(c)+3)//4)*170),"white");d=ImageDraw.Draw(row)
-    for n,(t,u,l) in enumerate(c):
-        b=get(u)
-        if b:row.paste(ImageOps.fit(Image.open(io.BytesIO(b)).convert("RGB"),(296,152)),(n%4*300,n//4*170+16))
-        d.text((n%4*300+4,n//4*170+2),f"{k} {n}",fill="red")
-    row.save(f"search/cover-{k}.jpg",quality=82);out[k]=c
-json.dump(out,open("search/covers.json","w"),indent=0,ensure_ascii=False)
+P=json.load(open("search/pick.json"));src={}
+for w in ("National Mall","Washington Monument","United States Capitol","Lincoln Memorial","Washington, D.C."):
+    r=get("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageimages&piprop=name&titles="+urllib.parse.quote(w))
+    p=json.loads(r)["query"]["pages"][0] if r else {}
+    if p.get("pageimage"):P["dc-"+w.split()[-1].strip(".,").lower()]="File:"+p["pageimage"].replace("_"," ")
+for k,t in P.items():
+    r=get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=1280&titles="+urllib.parse.quote(t))
+    i=(json.loads(r)["query"]["pages"][0].get("imageinfo") or [None])[0] if r else None
+    b=get(i["thumburl"]) if i else None
+    if not b:print("no",k,t);continue
+    im=Image.open(io.BytesIO(b)).convert("RGB");im.thumbnail((1280,1280));im.save(f"search/big-{k}.jpg",quality=88);src[k]=[t,i["extmetadata"].get("LicenseShortName",{}).get("value")]
+json.dump(src,open("search/src.json","w"),ensure_ascii=False,indent=0)
