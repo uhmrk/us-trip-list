@@ -92,6 +92,7 @@
 {"id":"buy-jellycat","name":"American-themed Jellycat","short":"American Jellycat","note":"If you see a good one","zone":"sweets"},
 {"id":"buy-owala","name":"Black Owala FreeSip Sway","short":"Black Owala, 1 L","note":"Around 1 L","zone":"me"},
 {"id":"buy-powerbank","name":"Magnetic power bank","short":"Slim power bank","note":"Super thin","zone":"me"},
+{"id":"widget-test","name":"Widget test","note":"If you see this, it works","zone":"me"},
 {"id":"buy-paperlike","name":"Paperlike for the 13-inch iPad","short":"Paperlike, if needed","note":"Only if you don’t like the ESR","zone":"me"},
 {"id":"buy-distilled","name":"Distilled water","note":"For cleaning the AirPods","zone":"pods"},
 {"id":"buy-bioderma","name":"Bioderma micellar water","short":"Bioderma water","note":"For cleaning the AirPods","zone":"pods"},
