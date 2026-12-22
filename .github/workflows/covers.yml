@@ -1,0 +1,11 @@
+name: Cover search
+on: {push: {branches: [covers], paths: [search/covers.py]}}
+permissions: {contents: write}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow && python search/covers.py
+      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add search && git commit -m found && git push
