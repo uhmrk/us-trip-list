@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>US trip</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a11);--ink:light-dark(#2b0d17,#fbeef0);--soft:light-dark(#76545e,#cfadb5);--line:light-dark(#eddfe2,#43202c);--field:light-dark(#f7edef,#34151f);--red:light-dark(#8a1f3f,#ffb3bf)}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,sans-serif}
+.w{max-width:760px;margin:auto;padding-inline:18px}
+header{background:linear-gradient(#440c22,#7c1a37);color:#fff;padding-block:36px 28px}
+h1{font-size:38px;line-height:1.1;margin:0 0 4px}header p{margin:0}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a,.near{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--field);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.near{color:var(--red);font-size:15px}
+section{padding-top:28px}
+.top,.zone{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font-size:27px;margin:0}h3{font-size:19px;margin:0}
+.n{color:var(--red);font-weight:600}.zone{min-height:44px;margin-top:18px}
+ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line)}
+label{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer}
+input{flex:none;width:24px;height:24px;margin:0;accent-color:#8a1f3f}
+b{display:block;font-weight:600}small{font-size:15px;color:var(--soft)}
+.done b{font-weight:400;color:var(--soft);text-decoration:line-through}
+footer{padding-block:28px;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>US trip</h1><p id="sum">Loading the list</p></div></header>
+<nav aria-label="Areas"><div class="w" id="nav"></div></nav>
+<main class="w" id="list"></main>
+<footer class="w">Ticks are saved on this device.</footer>
+<script>
+// Everything shown here comes from list.json. Change that file, not this one.
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let ticks={},areas=[];try{ticks=JSON.parse(localStorage.getItem('ticks'))||{}}catch(e){}
+const done=i=>ticks[i.id]??!!i.done;
+const near=q=>q?`<a class="near" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('things to do near '+q)}">Nearby</a>`:'';
+const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label></li>`;
+const groups=a=>{const z=a.zones||[],g=z.map(z=>({...z,items:a.items.filter(i=>i.zone===z.id)})),rest=a.items.filter(i=>!z.some(z=>z.id===i.zone));
+  if(rest.length)g.push({name:z.length?'Elsewhere':'',items:rest});return g.filter(g=>g.items.length)};
+const paint=()=>{let all=0,left=0;for(const a of areas){let n=0;for(const i of a.items){const on=done(i);n+=!on;const r=$('r-'+i.id);r.className=on?'done':'';r.querySelector('input').checked=on}
+  $(a.id).querySelector('.n').textContent=n?n+' left':'All done';if(a.id!=='buy'){all+=a.items.length;left+=n}}
+  $('sum').textContent=`${all-left} of ${all} places done`};
+$('list').onchange=e=>{ticks[e.target.value]=e.target.checked;try{localStorage.setItem('ticks',JSON.stringify(ticks))}catch(x){}paint()};
+fetch('/list.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{areas=d.areas;
+  $('nav').innerHTML=areas.map(a=>`<a href="#${esc(a.id)}">${esc(a.tab)}</a>`).join('');
+  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${near(a.near)}${groups(a).map(g=>(g.name?`<div class="zone"><h3>${esc(g.name)}</h3>${near(g.near)}</div>`:'')+`<ul>${g.items.map(row).join('')}</ul>`).join('')}</section>`).join('');paint()})
+  .catch(()=>{$('sum').textContent='The list could not load. Reload the page to try again.'});
+</script>
+</body>
+</html>
