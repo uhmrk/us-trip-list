@@ -55,11 +55,11 @@ footer{padding-block:16px 40px;color:var(--soft);font-size:15px;text-align:cente
 <header class="w">
 <div class="clocks"><div><span id="d1">Here</span><b id="t1"></b></div><div><span id="d2">Limassol</span><b id="t2"></b></div></div>
 <div class="bar"><i id="bar"></i></div><p id="sum">Loading the list</p>
-<a class="ask" href="https://claude.ai/artifact/GM24YiPrRuoZDXjEy8MqKK">Ask Claude about a place</a>
+<a class="ask" href="https://claude.ai/new?q=My%20US%20trip%20list%20is%20in%20the%20GitHub%20repo%20uhmrk/us-trip-list.%20Read%20AGENTS.md%20there%2C%20then%20help%20me%20with%20the%20list.%20Change%20list.json%20and%20push%20to%20main%20when%20I%20ask%20for%20a%20change.%20My%20question%20or%20change%3A%20">Ask Claude or change the list</a>
 </header>
 <nav aria-label="Areas"><div class="w" id="nav"></div></nav>
 <main class="w" id="list"></main>
-<footer class="w">Ticks are saved on this device. Photos: Wikipedia.</footer>
+<footer class="w"><span id="sync">Ticks are shared with the widget.</span> Photos: Wikipedia.</footer>
 <script>
 // Everything shown here comes from list.json. Change that file, not this one.
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -67,8 +67,22 @@ const clock=()=>{const now=new Date(),z={timeZone:'Asia/Nicosia'},time=o=>now.to
   $('t1').textContent=time();$('t2').textContent=time(z);$('d1').textContent='Here, '+day();$('d2').textContent='Limassol, '+day(z);
   const m=now.getHours()*60+now.getMinutes(),near=x=>Math.abs(m-x)<=45;document.documentElement.className=near(440)||near(1005)?'glow':m>=440&&m<1005?'day':''};
 clock();setInterval(clock,10000);
-let ticks={},areas=[];try{ticks=JSON.parse(localStorage.getItem('ticks'))||{}}catch(e){}
-const done=i=>ticks[i.id]??!!i.done;
+// Ticks are shared with the widget: id: [1 done or 0 not, time of the tap]. The latest tap wins, on either side.
+const TICKS='https://limassol-us-trip.netlify.app/api/ticks';
+let marks={},unsent={},areas=[];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}},keep=()=>{try{localStorage.setItem('marks',JSON.stringify(marks));localStorage.setItem('unsent',JSON.stringify(unsent));localStorage.removeItem('ticks')}catch(e){}};
+marks=read('marks');unsent=read('unsent');
+for(const[id,v]of Object.entries(read('ticks')))if(!marks[id])marks[id]=unsent[id]=[v?1:0,1]; // from before ticks were shared
+const done=i=>marks[i.id]?!!marks[i.id][0]:!!i.done;
+let busy=false,again=false;
+const sync=async()=>{if(busy){again=true;return}busy=true;const sent={...unsent};
+  try{const r=await fetch(TICKS,Object.keys(sent).length?{method:'POST',body:JSON.stringify(sent),keepalive:true}:{cache:'no-store'});if(!r.ok)throw 0;
+    for(const[id,m]of Object.entries((await r.json()).ticks))if(m[1]>=(marks[id]?.[1]??0))marks[id]=m;
+    for(const id in sent)if(unsent[id]?.[1]===sent[id][1])delete unsent[id];
+    keep();if(areas.length)paint();$('sync').textContent='Ticks are shared with the widget.'}
+  catch(e){$('sync').textContent='Ticks could not sync. They are saved here and will be sent later.'}
+  busy=false;if(again){again=false;sync()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);setInterval(()=>{if(!document.hidden)sync()},30000);
 const near=q=>q?`<a class="near" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('things to do near '+q)}">Nearby</a>`:'';
 const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label>${i.wiki?`<a class="pic" data-w="${esc(i.wiki)}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(i.wiki.replace(/ /g,'_'))}" aria-label="Photo and article: ${esc(i.name)}"></a>`:''}</li>`;
 const groups=a=>{const z=a.zones||[],g=z.map(z=>({...z,items:a.items.filter(i=>i.zone===z.id)})),rest=a.items.filter(i=>!z.some(z=>z.id===i.zone));
@@ -77,7 +91,7 @@ const card=g=>`<div class="card">${g.name||g.near?`<div class="zone"><h3>${esc(g
 const paint=()=>{let all=0,left=0;for(const a of areas){let n=0;for(const i of a.items){const on=done(i);n+=!on;const r=$('r-'+i.id);r.className=on?'done':'';r.querySelector('input').checked=on}
   $(a.id).querySelector('.n').textContent=n?n+' left':'All done';if(a.id!=='buy'){all+=a.items.length;left+=n}}
   $('sum').textContent=`${all-left} of ${all} places done`;$('bar').style.width=(all?100*(all-left)/all:0)+'%'};
-$('list').onchange=e=>{ticks[e.target.value]=e.target.checked;try{localStorage.setItem('ticks',JSON.stringify(ticks))}catch(x){}paint()};
+$('list').onchange=e=>{marks[e.target.value]=unsent[e.target.value]=[e.target.checked?1:0,Date.now()];keep();paint();sync()};
 // Photos come from Wikipedia, by the "wiki" title of each place. A tap opens the article.
 const photos=async()=>{const els=[...document.querySelectorAll('.pic')],all=[...new Set(els.map(e=>e.dataset.w))];
   for(let k=0;k<all.length;k+=50)try{const q=(await(await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=330&pilimit=50&titles='+encodeURIComponent(all.slice(k,k+50).join('|')))).json()).query;
@@ -92,7 +106,7 @@ const watch=()=>{const tabs=[...$('nav').children],set=()=>{let on=areas[0]?.id;
   const io=new IntersectionObserver(s=>{for(const x of s)if(x.isIntersecting){io.unobserve(x.target);x.target.classList.add('rise')}});document.querySelectorAll('.card').forEach(c=>io.observe(c))};
 fetch('list.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{areas=d.areas;
   $('nav').innerHTML=areas.map(a=>`<a href="#${esc(a.id)}">${esc(a.tab)}</a>`).join('');
-  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${groups(a).map(card).join('')}</section>`).join('');paint();watch();photos()})
+  $('list').innerHTML=areas.map(a=>`<section id="${esc(a.id)}"><div class="top"><h2>${esc(a.name)}</h2><span class="n"></span></div>${groups(a).map(card).join('')}</section>`).join('');paint();watch();photos();sync()})
   .catch(()=>{$('sum').textContent='The list could not load. Reload the page to try again.'});
 </script>
 </body>

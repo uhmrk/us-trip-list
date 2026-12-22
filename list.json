@@ -39,9 +39,9 @@
 {"id":"fallspark","name":"Niagara Falls State Park","wiki":"Niagara Falls State Park"},
 {"id":"tower","name":"Observation Tower","wiki":"Prospect Point Park observation tower"},
 {"id":"tesla","name":"Tesla Monument","note":"Goat Island"},
-{"id":"terrapin","name":"Terrapin Point","note":"Goat Island","wiki":"Terrapin Point"},
+{"id":"terrapin","name":"Terrapin Point","note":"Goat Island","wiki":"Horseshoe Falls"},
 {"id":"vista","name":"Niagara Power Vista","note":"If time allows","wiki":"Robert Moses Niagara Power Plant"},
-{"id":"cave","name":"Cave of the Winds","note":"Only if it’s open and conditions work","wiki":"Cave of the Winds (New York)"}
+{"id":"cave","name":"Cave of the Winds","note":"Only if it’s open and conditions work","wiki":"Bridal Veil Falls (Niagara Falls)"}
 ]},
 {"id":"nyc","name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
 {"id":"timessq","name":"Times Square","zone":"ts","wiki":"Times Square"},

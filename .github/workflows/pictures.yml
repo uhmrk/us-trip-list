@@ -1,0 +1,23 @@
+# Makes a small square picture in pics/ for each "wiki" title in list.json. The iPhone widget shows them.
+name: Pictures
+on:
+  push:
+    branches: [main]
+    paths: [list.json, .github/workflows/pictures.yml, .github/scripts/pictures.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pictures
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python .github/scripts/pictures.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pics
+          git diff --cached --quiet || { git commit -m "Update the pictures" && git pull --rebase && git push; }

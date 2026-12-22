@@ -5,3 +5,5 @@
 - Keep at most 7 areas, 7 zones in an area and 40 items in an area. A zone name has 15 characters at most.
 - The site is public: no dates, hotels, bookings or other private details.
 - Commit to `main`. The site and the widget read the new list from there, the widget within about an hour.
+- Ticks are not in this repository. The site and the widget share them at `https://limassol-us-trip.netlify.app/api/ticks` (GET all; POST `{"<item id>": [1 or 0, time in ms]}`). The latest one wins, and it overrides `done` in `list.json`. To tick or untick an item, POST it there or tap it on the site.
+- `pics/` is made by a GitHub Action from the `wiki` titles, for the widget. Do not edit it.
