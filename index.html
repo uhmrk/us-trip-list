@@ -59,7 +59,7 @@ footer{padding-block:16px 40px;color:var(--soft);font-size:15px;text-align:cente
 </header>
 <nav aria-label="Areas"><div class="w" id="nav"></div></nav>
 <main class="w" id="list"></main>
-<footer class="w"><span id="sync">Ticks are shared with the widget.</span> Photos: Wikipedia.</footer>
+<footer class="w"><span id="sync">Ticks are shared with the widget.</span> Photos: Wikipedia and Wikimedia Commons. Tap one for its source.</footer>
 <script>
 // Everything shown here comes from list.json. Change that file, not this one.
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -82,9 +82,10 @@ const sync=async()=>{if(busy){again=true;return}busy=true;const sent={...unsent}
     keep();if(areas.length)paint();$('sync').textContent='Ticks are shared with the widget.'}
   catch(e){$('sync').textContent='Ticks could not sync. They are saved here and will be sent later.'}
   busy=false;if(again){again=false;sync()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);setInterval(()=>{if(!document.hidden)sync()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);setInterval(()=>{if(!document.hidden)sync()},60000);
 const near=q=>q?`<a class="near" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('things to do near '+q)}">Nearby</a>`:'';
-const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label>${i.wiki?`<a class="pic" data-w="${esc(i.wiki)}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(i.wiki.replace(/ /g,'_'))}" aria-label="Photo and article: ${esc(i.name)}"></a>`:''}</li>`;
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const row=i=>`<li id="r-${esc(i.id)}"><label><input type="checkbox" value="${esc(i.id)}"><span><b>${esc(i.name)}</b>${i.note?`<small>${esc(i.note)}</small>`:''}</span></label>${i.photo?`<a class="pic" data-u="pics/${slug(i.photo.replace(/\.[a-z]+$/i,''))}.jpg" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.photo.replace(/ /g,'_'))}" aria-label="Photo: ${esc(i.name)}"></a>`:i.wiki?`<a class="pic" data-w="${esc(i.wiki)}" href="https://en.wikipedia.org/wiki/${encodeURIComponent(i.wiki.replace(/ /g,'_'))}" aria-label="Photo and article: ${esc(i.name)}"></a>`:''}</li>`;
 const groups=a=>{const z=a.zones||[],g=z.map(z=>({...z,items:a.items.filter(i=>i.zone===z.id)})),rest=a.items.filter(i=>!z.some(z=>z.id===i.zone));
   if(rest.length)g.push({name:z.length?'Elsewhere':'',near:z.length?'':a.near,items:rest});return g.filter(g=>g.items.length)};
 const card=g=>`<div class="card">${g.name||g.near?`<div class="zone"><h3>${esc(g.name||'Places')}</h3>${near(g.near)}</div>`:''}<ul>${g.items.map(row).join('')}</ul></div>`;
@@ -93,10 +94,10 @@ const paint=()=>{let all=0,left=0;for(const a of areas){let n=0;for(const i of a
   $('sum').textContent=`${all-left} of ${all} places done`;$('bar').style.width=(all?100*(all-left)/all:0)+'%'};
 $('list').onchange=e=>{marks[e.target.value]=unsent[e.target.value]=[e.target.checked?1:0,Date.now()];keep();paint();sync()};
 // Photos come from Wikipedia, by the "wiki" title of each place. A tap opens the article.
-const photos=async()=>{const els=[...document.querySelectorAll('.pic')],all=[...new Set(els.map(e=>e.dataset.w))];
+const photos=async()=>{const els=[...document.querySelectorAll('.pic')],all=[...new Set(els.map(e=>e.dataset.w).filter(Boolean))];
   for(let k=0;k<all.length;k+=50)try{const q=(await(await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=330&pilimit=50&titles='+encodeURIComponent(all.slice(k,k+50).join('|')))).json()).query;
     const to=Object.fromEntries((q.redirects||[]).map(x=>[x.from,x.to])),src=Object.fromEntries(q.pages.map(p=>[p.title,p.thumbnail?.source]));
-    for(const e of els){const u=src[to[e.dataset.w]??e.dataset.w];if(u)e.dataset.u=u}}catch(e){}
+    for(const e of els)if(e.dataset.w){const u=src[to[e.dataset.w]??e.dataset.w];if(u)e.dataset.u=u}}catch(e){}
   const load=new IntersectionObserver(s=>{for(const x of s)if(x.isIntersecting){load.unobserve(x.target);x.target.style.backgroundImage=`url("${x.target.dataset.u}")`;x.target.classList.add('in')}},{rootMargin:'400px'});
   for(const e of els)e.dataset.u?load.observe(e):e.remove()};
 // The tab of the area on screen is lit, and the cards rise as they come in.
