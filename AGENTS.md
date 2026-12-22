@@ -9,4 +9,4 @@
 - `pics/` and `w/` are made by a GitHub Action from `photo` and `wiki`, for the widget. Do not edit it.
 - A chain store goes under `nearby` (Chains), not under a city, unless that branch itself is special, such as the first Apple Store at Tysons or LEGO on Fifth Avenue.
 - `at` of an area is its center as `[latitude, longitude]`. The widget compares it with the GPS of the phone to know the current area. Give each new area one. Never use dates for this.
-- `cover` of an area is the Wikimedia Commons file that `covers/<area id>.jpg` was cropped from (1026x450, the subject in the upper half, because the lower half fades out). The widget and the site show that file at the top. For a new area add both.
+- `cover` of an area is the Wikimedia Commons file that `covers/<area id>.jpg` was cropped from (1026x450, the subject in the upper half, because the lower half fades out). The widget and the site show that file at the top. For a new area add only the name: the Action makes the file. To change a picture, change the name and delete the old file.

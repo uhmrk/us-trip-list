@@ -20,7 +20,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A pics w
+          git add -A pics w covers
           if ! git diff --cached --quiet; then git commit -m "Update the pictures" && git pull --rebase && git push; fi
           # The widget asks for the pictures by this version, so a phone can keep them for good.
           V=$(git log -1 --format=%H -- 'w/*.jpg')

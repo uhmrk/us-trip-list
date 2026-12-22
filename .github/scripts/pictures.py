@@ -58,12 +58,25 @@ have = sorted(f[:-4] for f in os.listdir("pics") if f.endswith(".jpg"))
 json.dump(have, open("pics/index.json", "w"))
 print(len(have), "of", len(keep), "pictures")
 
+# The wide picture of an area comes from its "cover". To change one, change the name and delete covers/<area id>.jpg.
+for a in json.load(open("list.json"))["areas"]:
+    out = f"covers/{a['id']}.jpg"
+    if not a.get("cover") or os.path.exists(out):
+        continue
+    raw = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url&iiurlwidth=1920&titles=" + urllib.parse.quote("File:" + a["cover"]))
+    info = json.loads(raw)["query"]["pages"][0].get("imageinfo") if raw else None
+    data = get(info[0]["thumburl"]) if info else None
+    if data:
+        ImageOps.fit(Image.open(io.BytesIO(data)).convert("RGB"), (1026, 450), Image.LANCZOS, centering=(0.5, 0.4)).save(out, quality=82, optimize=True)
+    else:
+        print("no cover:", a["cover"])
+
 # w/ holds the light copies for the widget: just the pixels that it shows, so that a tap is quick.
 os.makedirs("w", exist_ok=True)
 small = {f"w/{n}.jpg": (f"pics/{n}.jpg", (120, 120), 72) for n in have}
 small |= {f"w/cover-{f[:-4]}.jpg": ("covers/" + f, (684, 220), 60) for f in os.listdir("covers") if f.endswith(".jpg")}
 for out, (src, size, q) in small.items():
-    if not os.path.exists(out) or os.environ.get("REDO"):
+    if not os.path.exists(out) or os.environ.get("REDO") or "cover-" in out:
         im = Image.open(src).convert("RGB")
         if "cover-" in out:   # the widget shows only the upper part, the rest is behind the fade
             im = im.crop((0, 0, im.width, im.height * 11 // 15))

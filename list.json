@@ -16,7 +16,7 @@
 {"id":"tysonsapple","name":"Apple Tysons","short":"Apple Tysons","note":"The first Apple Store ever opened","zone":"tysons","wiki":"Tysons Corner Center"},
 {"id":"hazy","name":"Udvar-Hazy main museum","short":"Udvar-Hazy museum","zone":"tysons","done":true,"wiki":"Space Shuttle Discovery"}
 ]},
-{"id":"philly","cover":"A301, City skyline from Schuylkill River, Philadelphia, Pennsylvania, USA, 2010.JPG","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
+{"id":"philly","cover":"Philadelphia from South Street Bridge July 2016 panorama 2.jpg","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
 {"id":"oldcity","name":"Old City","note":"If you’re already there","zone":"old","wiki":"Old City, Philadelphia"},
 {"id":"indhall","name":"Independence Hall","note":"If you’re already there","zone":"old","wiki":"Independence Hall"},
 {"id":"bell","name":"Liberty Bell","note":"If you’re already there","zone":"old","wiki":"Liberty Bell"},
