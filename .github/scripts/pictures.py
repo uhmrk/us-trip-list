@@ -63,7 +63,7 @@ for a in areas:
             if sure >= 0.3 or not i.get("photo") and close >= 0.25 and other not in eye.JUNK:
                 seen[i["id"]] = key(i)
                 continue
-        best = eye.find(get, look, buy)
+        best = eye.find(get, look, buy, f"the front of a {look} store or restaurant" if a["id"] == "nearby" and not i.get("look") else None)
         if not best:
             tries[i["id"]] = n + 1
         print(i["id"], "->", best)

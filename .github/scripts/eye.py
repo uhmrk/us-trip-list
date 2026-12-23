@@ -76,15 +76,23 @@ def article(get, words):
     p = (json.loads(raw).get("query", {}).get("pages") or [{}])[0] if raw else {}
     return pages(get, API + INFO + "&titles=" + urllib.parse.quote("File:" + p["pageimage"].replace("_", " "))) if p.get("pageimage") else []
 
+def named(get, words):
+    return category(get, words) + article(get, words)
+
 def good(sure, close):
     """Tried on 22 searches: a red T-shirt for a white one has 0.004, a map for a ski slope 0.03, right ones 1.0 and 0.25 or more."""
     return sure >= 0.9 and close >= 0.25 or sure >= 0.6 and close >= 0.28
 
-def find(get, look, thing=False):
-    """The best picture that passes, as (file name, sure, close), or None. First all the words, then fewer. The photo is always judged by ALL the words."""
+def old(im, look):
+    """A black and white photo, unless the thing itself has no color."""
+    from PIL import ImageStat
+    return ImageStat.Stat(im.convert("HSV")).mean[1] < 14 and not set(look.lower().split()) & {"white", "black", "gray", "grey", "silver"}
+
+def find(get, look, thing=False, shows=None):
+    """`look` is searched, `shows` (or `look`) is what the photo is judged by. The best picture that passes, as (file name, sure, close), or None. First all the words, then fewer. The photo is always judged by ALL the words."""
     seen, words = set(), look.split()
     fewer = [" ".join(words[1:]), " ".join(words[-2:])] if len(words) > 2 else []
-    plan = [(f, q) for q in dict.fromkeys([look] + fewer) for f in (category, article, search)]
+    plan = [(f, q) for q in dict.fromkeys([look] + fewer) for f in (named, search)]
     for source, q in plan:
         names, ims = [], []
         for p in source(get, q):
@@ -95,11 +103,13 @@ def find(get, look, thing=False):
             data = get(p["imageinfo"][0]["thumburl"])
             time.sleep(0.5)
             try:
-                ims.append(square(Image.open(io.BytesIO(data)).convert("RGB")))
-                names.append(name)
+                im = square(Image.open(io.BytesIO(data)).convert("RGB"))
+                if not old(im, look):
+                    ims.append(im)
+                    names.append(name)
             except Exception:
                 pass
-        s = [x for k in range(0, len(ims), 16) for x in score(ims[k:k + 16], look, thing)]
+        s = [x for k in range(0, len(ims), 16) for x in score(ims[k:k + 16], shows or look, thing)]
         for n, x in zip(names, s):
             print("   ", source.__name__, *x, n)
         ok = [(b, a, n) for (a, b, _), n in zip(s, names) if good(a, b)]
