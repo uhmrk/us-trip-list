@@ -91,7 +91,7 @@ def old(im, look):
 def find(get, look, thing=False, shows=None):
     """`look` is searched, `shows` (or `look`) is what the photo is judged by. The best picture that passes, as (file name, sure, close), or None. First all the words, then fewer. The photo is always judged by ALL the words."""
     seen, words = set(), look.split()
-    fewer = [" ".join(words[1:]), " ".join(words[-2:])] if len(words) > 2 else []
+    fewer = [" ".join(words[1:]), " ".join(words[-2:])] if len(words) > 1 else []
     plan = [(f, q) for q in dict.fromkeys([look] + fewer) for f in (named, search)]
     for source, q in plan:
         names, ims = [], []
