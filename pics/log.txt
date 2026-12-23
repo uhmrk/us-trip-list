@@ -1,0 +1,128 @@
+    named 0.985 0.2 a screenshot Wtl-summerfest08.jpg
+    named 0.001 0.145 a map ChipotleDistributionDecember2007.PNG
+    named 0.002 0.153 a map ChipotleDistributionDecember2009.PNG
+    named 0.002 0.153 a map ChipotleDistributionMay2010.PNG
+    named 0.002 0.153 a map ChipotleDistributionOctober2010.PNG
+    named 0.002 0.154 a map ChipotleDistributionDecember2010.PNG
+    named 0.003 0.155 a map ChipotleDistributionFebruary2011.PNG
+    named 0.003 0.156 a map ChipotleDistributionOctober2011.PNG
+    named 0.004 0.158 a map ChipotleDistributionDecember2011.PNG
+    named 0.005 0.104 a screenshot 20111215-OSEC-RBN-8792 - Flickr - USDAgov.jpg
+    named 0.032 0.103 an empty room Phil Petrilli, Chipotle Mexican Grill, 20111215-OSEC-RBN-8839 - Flickr - USDAgov.jpg
+    named 0.046 0.117 a screenshot 20111215-OSEC-RBN-8841 - Flickr - USDAgov.jpg
+    named 0.001 0.075 a logo or a sign with text 20111215-OSEC-RBN-8845 - Flickr - USDAgov.jpg
+    named 1.0 0.249 a logo or a sign with text Pride parade, Portland, Oregon (2015) - 018.JPG
+    named 0.806 0.168 a logo or a sign with text Pride parade, Portland, Oregon (2015) - 040.JPG
+    named 1.0 0.288 a logo or a sign with text Chipotle at the Twin Cities Pride Parade 2011 (5874473996).jpg
+    named 1.0 0.276 a logo or a sign with text Chipotle Float (9185636306).jpg
+    named 0.01 0.148 a logo or a sign with text Pride in London 2016 - KTC (272).jpg
+    named 1.0 0.26 a logo or a sign with text Pride in London 2016 - KTC (273).jpg
+    named 0.98 0.233 a logo or a sign with text Chipotle, San Francisco Pride 2013 (9258605577).jpg
+    named 0.995 0.249 a logo or a sign with text Portland, Oregon, US - May 2026 - 49.jpg
+    named 0.932 0.224 a logo or a sign with text Portland, Oregon, US - May 2026 - 50.jpg
+    named 0.158 0.122 a screenshot Scott Boatwright, CEO of Chipotle and Joe DiRosa, Founder of Tartare at the CREATE. The Event for Emerging Restaurateurs.jpg
+    named 1.0 0.301 a logo or a sign with text Chipotle, Lecanto, Florida.jpg
+t4 -> ('Chipotle, Lecanto, Florida.jpg', 1.0, 0.301)
+    named 0.533 0.215 a logo or a sign with text Fiveguyslogo.png
+    named 0.002 0.097 a logo or a sign with text 2012 RNC PBS (7868053494).jpg
+    named 0.983 0.184 a screenshot Five Guys corporate office.jpg
+    named 1.0 0.284 a logo or a sign with text Five Guys, Paris (20181003 211829).jpg
+    named 0.966 0.223 a blurry photo of something else Five Guys Milkshake.jpg
+    named 1.0 0.294 a logo or a sign with text Five Guys, Merritt Island.JPG
+t9 -> ('Five Guys, Merritt Island.JPG', 1.0, 0.294)
+    named 0.737 0.211 a scan of an old book page or an engraving RPPC "Merry Christmas to Gardiner from'Teddy'".jpg
+    named 0.101 0.159 a crowd of people 1913-09-25 RPPC Stag Party - Galloways - Smile dam you 1.jpg
+    named 0.357 0.184 a woman wearing clothes Château de Breteuil 2010 018.jpg
+    named 0.947 0.206 a blurry photo of something else Christmas ornament - teddy bear.JPG
+    named 0.994 0.223 a screenshot BentleyFBeaver.jpg
+    named 0.999 0.251 a man wearing clothes Efsf.png
+    named 0.389 0.169 a portrait of a person's face Evoking Emotion (6) (26617629287).jpg
+    named 0.993 0.206 a collage of several photos Evoking Emotion (4) (39680169000).jpg
+    named 0.927 0.201 a crowd of people Evoking Emotion (3) (40595300555).jpg
+    named 0.998 0.228 an empty room Evoking Emotion (2) (39676919130).jpg
+    named 0.996 0.214 an empty room Evoking Emotion (1) (40592006645).jpg
+    named 0.999 0.21 a man wearing clothes Bear on a box, Grampian Transport Museum - geograph.org.uk - 7194916.jpg
+    named 0.998 0.24 a man wearing clothes 7711745929950 .pic hd.jpg
+    named 0.997 0.255 a woman wearing clothes FAIDDINE HM SITE WEB.jpg
+    named 1.0 0.25 a man wearing clothes Breezelean.jpg
+    named 1.0 0.251 a logo or a sign with text 02025 0218 Teddy bear.jpg
+    named 0.807 0.219 a woman wearing clothes 020251122 174350 Knitwear.jpg
+    named 0.991 0.212 a crowd of people 02025 0526 Teddy bears.jpg
+    named 0.999 0.23 a man wearing clothes Discarded stuff toy.jpg
+    named 0.995 0.239 a crowd of people DSC 0231 teddy bear.jpg
+    named 0.97 0.215 a man wearing clothes 20260329 120333 teddy bear.jpg
+    named 0.944 0.19 a screenshot Female doctor uses stethoscope on teddy bear to help girl closeup.jpg
+    named 0.974 0.202 a blurry photo of something else Aeropuerto Internacional Madre Teresa, Tirana, Albania 04.jpg
+    named 0.674 0.185 a scan of an old book page or an engraving 1922-09 Rally day for the Cradle Roll A.jpg
+    named 0.985 0.236 an empty room Cute teddy bear is sitting on the wooden desk and looking out of the window.jpg
+    named 0.99 0.18 a man wearing clothes Child administers an injection to a teddy bear during imaginative play at home in the afternoon.jpg
+    named 0.973 0.214 a woman wearing clothes Child engages in creative art activity with teddy bear and paint materials in a cozy indoor setting.jpg
+    named 0.995 0.22 a screenshot Child playing with teddy bear in front of laptop during cozy indoor afternoon.jpg
+    named 0.999 0.231 a man wearing clothes Child plays with a soft teddy bear while enjoying a snack at home in a cozy living room setting.jpg
+    named 0.992 0.203 a blurry photo of something else A teddy bear wearing a mask sits on a wooden table next to a blue nasal spray bottle.jpg
+    named 1.0 0.248 a man wearing clothes 1960s Merrythought teddy with new yellow ribbon.jpg
+    named 1.0 0.249 a collage of several photos Doudou abandonné.jpg
+    named 1.0 0.221 a collage of several photos East Bank Regional Library, Metairie, Louisiana 1 October 2026 - 04.jpg
+    named 0.672 0.206 a woman wearing clothes Demibuff mink coat, Düsseldorf, December 2026 (2).jpg
+    named 1.0 0.263 a screenshot Teddy bear early 1900s - Smithsonian Museum of Natural History.jpg
+buy-t6 -> ('Teddy bear early 1900s - Smithsonian Museum of Natural History.jpg', 1.0, 0.263)
+    named 0.01 0.288 a photo of navy jeans Blue Blood jeans.JPG
+    named 0.054 0.282 a photo of silver jeans Blend Jeans.JPG
+    named 0.02 0.209 a photo of navy jeans 05100710.SANY0067.JPG
+    named 0.056 0.26 a photo of navy jeans Acne Jeans Nye cowboybukser.jpg
+    named 0.121 0.27 a photo of silver jeans Bead embroidery jeans.jpg
+    named 0.036 0.138 a woman wearing clothes (2015-10-28) Visita às terras Kaiowás 55 Romerito Pontes (22767606011).jpg
+    named 0.304 0.169 a woman wearing clothes Anna Sui Jean Jacket New York Fashion Week 2011.jpg
+    named 0.121 0.233 a photo of navy jeans Apple Bottom Jeans.jpg
+    named 0.041 0.168 a screenshot 3 Chome Kanda Ogawamachi, Chiyoda-ku, Tōkyō-to 101-0052, Japan - panoramio (24).jpg
+    named 0.017 0.214 a photo of navy jeans Boat shoes and jeans (Unsplash).jpg
+    named 0.081 0.269 a photo of navy jeans Byxor, jeans, för kvinna, av diagonalkypertvävd bomull, indigofärgad varp med vitt inslag - Nordiska museet - NM.0305556 (1).jpg
+    named 0.08 0.275 a photo of navy jeans Byxor, jeans, för kvinna, av diagonalkypertvävd bomull, indigofärgad varp med vitt inslag - Nordiska museet - NM.0305556 (2).jpg
+    named 0.065 0.248 a photo of navy jeans Byxor, jeans, för kvinna, av diagonalkypertvävd bomull, indigofärgad varp med vitt inslag - Nordiska museet - NM.0305556 (3).jpg
+    named 0.035 0.193 a photo of brown jeans 20180923 162046 Fashion in 2018, Galeria Sfera.jpg
+    named 0.03 0.214 a photo of brown jeans ( ) blue jeans brown leather belt brass belt buckle.jpg
+    named 0.017 0.206 a photo of brown jeans ( ) belt buckle blue jeans brown leather belt.jpg
+    named 0.063 0.24 a photo of navy jeans Blauwe jeans met wijde pijpen, “Miss Levi’s”, objectnr 75483.JPG
+    named 0.084 0.262 a photo of navy jeans Blauwe denim positiebroek met verstelbare klepsluiting, objectnr 75886.JPG
+    named 0.103 0.256 a photo of navy jeans Blauwe spijkerbroek met oranje sierstiksel, met lussen op tailleband, ritssluiting, twee steekzakken voor en twee opgestikte zakken achter, objectnr 73053.JPG
+    named 0.225 0.269 a photo of navy jeans Blauwe spijkerbroek met geel sierstiksel, Hugo Boss, objectnr 73056.JPG
+    named 0.216 0.277 a photo of navy jeans Blauwe spijkerbroek met geel sierstiksel, Hugo Boss, objectnr 73059.JPG
+    named 0.059 0.256 a photo of navy jeans Blauwe jeans, merk Artful Dodger, maat 32, zakken achterzijde met opvallende witte print, objectnr 86905-3(1).JPG
+    named 0.132 0.257 a photo of navy jeans Blauwe spijkerbroek, merk Cherry Jeans, maat EUR 40, objectnr 86496(1).JPG
+    named 0.147 0.279 a photo of navy jeans Blauwe jeans van merk G-Star, omgelegde broekspijpen, objectnr 86908-4.JPG
+    named 0.109 0.27 a photo of navy jeans Blauwe jeans, merk Tommy Hilfiger, maat 3334, objectnr 86975-2(1).JPG
+    named 0.042 0.244 a photo of navy jeans Blauwe jeans, skinny jeans model, merk Revers Jeans, maat S36, objectnr 86974-3(1).JPG
+    named 0.042 0.242 a photo of brown jeans Bruine riem, objectnr 86974-5.JPG
+    named 0.038 0.251 a photo of navy jeans Blauwe jeans, skinny jeans model, merk Revers Jeans, maat S36, objectnr 86974-3(2).JPG
+    named 0.199 0.255 a photo of navy jeans Blauwe jeans, merk Tommy Hilfiger, maat 3334, objectnr 86975-2(2).JPG
+    named 0.043 0.244 a photo of navy jeans Blauwe jeans, merk Artful Dodger, maat 32, zakken achterzijde met opvallende witte print, objectnr 86905-3(2).JPG
+    named 0.16 0.24 a photo of navy jeans Blauwe spijkerbroek, merk Cherry Jeans, maat EUR 40, objectnr 86496(2).JPG
+    named 0.208 0.221 a photo of silver jeans Andreza Chagas.jpg
+    named 0.065 0.244 a photo of navy jeans 2594JackRussel.jpg
+    named 0.156 0.209 a photo of silver jeans 357 365 - April 26, 2009 (3477036528).jpg
+    named 0.038 0.262 a photo of silver jeans 28-28-hitown-bears-original-imagg9dsszsmy9xz.webp
+    named 0.053 0.195 a photo of grey jeans Casual Friday.jpg
+    named 0.052 0.209 a photo of gray jeans Broken twill denim Wrangler 13MWZ jeans (2026-01-21).jpg
+    named 0.062 0.257 a photo of navy jeans Blue 2026-11-14 jeans 02.jpg
+    named 0.048 0.26 a photo of navy jeans Blue 2026-11-14 jeans 01.jpg
+    named 0.149 0.297 a photo of navy jeans Jeans.jpg
+    search 0.055 0.188 a photo of grey jeans Max Giesinger - 2021-09-12 - Mannheim - Sven Mandel - 1D X MK II - 0229 - B70I3683 (re-developed).jpg
+    search 0.16 0.153 a photo of grey jeans Child bicycle Managing ports Altagracia.jpg
+    search 0.025 0.264 a photo of navy jeans High waisted jeans 1435042736.jpg
+    search 0.037 0.166 a screenshot BlueJeansSheetMusicCover.png
+    search 0.343 0.261 a photo of navy jeans Blue Jeans from the rear.jpg
+    search 0.227 0.208 a photo of navy jeans Reprise jeans envers.jpg
+    search 0.042 0.231 a photo of red jeans Woman in red tea-shirt and blue jeans in Poland-17May2008.jpg
+    search 0.571 0.238 a photo of navy jeans Jeans Jeans Jeans.jpg
+    search 0.459 0.265 a photo of navy jeans Blonde woman wearing jeans - 2007.JPG
+    search 0.032 0.239 a photo of pink jeans Woman wearing jeans - 1.jpg
+    search 0.051 0.252 a photo of navy jeans Jeans for men.jpg
+    search 0.218 0.233 a photo of brown jeans Wrangler jeans back detail (2026-01-27).jpg
+    search 0.055 0.199 a photo of red jeans Ruffle Sleeve Fox Print Boohoo Top with Blue Jeans and a Leopard Print Bag (18315259528).jpg
+    search 0.005 0.099 a woman wearing clothes A woman in jeans and cooking in traditional way.jpg
+    search 0.081 0.157 a screenshot Blue Jeans (1975) Gloria Guida.png
+    search 0.207 0.183 a screenshot Blue Jeans (1975) Gianluigi Chirizzi.png
+    search 0.255 0.285 a photo of navy jeans Contoura Jeans (4382548489).jpg
+    search 0.193 0.209 a photo of brown jeans Wrangler 13MWZ jeans back detail (2026-01-27) 2.jpg
+buy-t8 -> None
+101 of 100 pictures
