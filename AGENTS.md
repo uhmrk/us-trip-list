@@ -2,6 +2,8 @@
 `list.json` is the only file to edit. `index.html` and an iPhone widget both read it.
 - Keep the structure valid JSON: `areas[]` with `id`, `name`, `tab`, optional `near` and `zones[]` (`id`, `name`, optional `near`), and `items[]`.
 - An item has a unique `id` (never change or reuse one, ticks depend on it), `name`, and optional `short` (shown on the widget, 25 characters at most), `note`, `zone` (a zone id of its area), `photo` (the exact name of a file on Wikimedia Commons) or `wiki` (the exact title of its English Wikipedia article), for the picture, and `done`.
+- PICTURES MUST SHOW THE THING ITSELF. Look at every picture before you use it: right object, right color, no map, no collage, no person for a piece of clothing. `wiki` is only for real places, never for things to buy (the "T-shirt" article shows a red one on a woman). No picture is better than a wrong one.
+- To find a picture, give the item `look`, what it must show in plain words ("snow tubing hill"), and push. The Action puts 12 numbered choices in `pics/choose/<item id>.jpg` and their names in `pics/choose/<item id>.json`. Look at them, write the best name into `photo`, and remove `look`. Nothing fits: use other words, or draw a simple one, 216x216, as `pics/own-<name>.jpg` with `"photo": "own-<name>.jpg"`. Reuse the drawn ones that fit.
 - Keep at most 7 areas, 7 zones in an area and 40 items in an area. A zone name has 15 characters at most.
 - The site is public: no dates, hotels, bookings or other private details.
 - Commit to `main`. The site and the widget read the new list from there, the widget within about an hour.

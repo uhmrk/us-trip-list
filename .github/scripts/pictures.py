@@ -46,6 +46,8 @@ for k in range(0, len(missing), 50):
 
 # A "photo" is the name of a file on Wikimedia Commons.
 for name, file in photos.items():
+    if name.startswith("own-"):   # drawn for this list, it is already in pics/
+        continue
     if os.path.exists(f"pics/{name}.jpg"):
         continue
     raw = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url&iiurlwidth=330&titles=" + urllib.parse.quote("File:" + file))
@@ -72,8 +74,17 @@ for i, look in open_ids.items():
     note = f"pics/choose/{i}.json"
     if os.path.exists(note) and json.load(open(note))["look"] == look:
         continue
-    raw = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=330&gsrsearch=" + urllib.parse.quote(look + " filetype:bitmap"))
-    pages = sorted(json.loads(raw).get("query", {}).get("pages", []), key=lambda p: p["index"]) if raw else []
+    url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=330&gsrsearch=" + urllib.parse.quote(look + " filetype:bitmap")
+    pages = []
+    for wait in (5, 20, 45, 0):   # the search is often "too busy", and then it answers with no pages
+        raw = get(url)
+        pages = sorted(json.loads(raw).get("query", {}).get("pages", []), key=lambda p: p["index"]) if raw else []
+        if pages:
+            break
+        print("no choices yet:", look, (raw or b"")[:200])
+        time.sleep(wait)
+    if not pages:
+        continue
     sheet, names = Image.new("RGB", (4 * 230, 3 * 250), "white"), {}
     for p in pages:
         data = get(p["imageinfo"][0]["thumburl"])
