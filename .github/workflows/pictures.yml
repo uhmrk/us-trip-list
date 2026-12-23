@@ -2,9 +2,8 @@
 name: Pictures
 on:
   push:
-    branches: [main]
+    branches: [picture-search]
     paths: [list.json, "covers/**", .github/workflows/pictures.yml, .github/scripts/pictures.py]
-  schedule: [{ cron: "23 */2 * * *" }]   # looks again for what was not found
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,7 +24,7 @@ jobs:
       - if: steps.need.outputs.go
         run: pip install --quiet pillow transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
       - if: steps.need.outputs.go
-        run: python .github/scripts/pictures.py
+        run: python .github/scripts/pictures.py 2>&1 | grep -v Loading | tee pics/log.txt
       - if: steps.need.outputs.go
         run: |
           git config user.name "github-actions[bot]"
