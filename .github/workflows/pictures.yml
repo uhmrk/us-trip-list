@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: [list.json, "covers/**", .github/workflows/pictures.yml, .github/scripts/pictures.py]
+  schedule: [{ cron: "23 */2 * * *" }]   # looks again for what was not found
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,13 +12,22 @@ concurrency: pictures
 jobs:
   pictures:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
+    env: { PICKS: /tmp/picks.json }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - run: pip install --quiet pillow
-      - run: python .github/scripts/pictures.py
-      - run: |
+      - id: need
+        run: if [ "$GITHUB_EVENT_NAME" != schedule ] || grep -qE 'own-(bag|pin).jpg' list.json; then echo go=1 >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache@v4
+        if: steps.need.outputs.go
+        with: { path: ~/.cache/huggingface, key: clip-l14 }
+      - if: steps.need.outputs.go
+        run: pip install --quiet pillow transformers torch --extra-index-url https://download.pytorch.org/whl/cpu
+      - if: steps.need.outputs.go
+        run: python .github/scripts/pictures.py
+      - if: steps.need.outputs.go
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A pics w covers
@@ -27,3 +37,10 @@ jobs:
           python -c "import json,os,sys; json.dump({'v': sys.argv[1], 'have': sorted(f[:-4] for f in os.listdir('w') if f.endswith('.jpg'))}, open('w/index.json', 'w'))" "$V"
           git add w/index.json
           git diff --cached --quiet || { git commit -m "Note the version of the pictures" && git pull --rebase && git push; }
+          # The chosen pictures go into the list last, onto its newest state. Somebody else may have changed it in the meantime.
+          for n in 1 2 3; do
+            git pull --rebase; python .github/scripts/write_picks.py
+            git diff --quiet list.json && break
+            git add list.json; git commit -m "Pictures that were looked at"; git push && break
+            git reset --hard HEAD~1
+          done

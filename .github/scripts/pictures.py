@@ -5,7 +5,7 @@ UA = {"User-Agent": "us-trip-list/1.0 (https://github.com/uhmrk/us-trip-list)"}
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")   # the widget makes the same name
 
 def get(url):
-    for wait in (10, 30, 60, 0):
+    for wait in (5, 15, 30, 0):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
         except Exception as e:
@@ -19,11 +19,62 @@ def save(data, name):
 os.makedirs("pics", exist_ok=True)
 areas = json.load(open("list.json"))["areas"]
 items = [i for a in areas for i in a["items"]]
-# The first picture of an article is often the wrong thing (a red T-shirt for a white one). So things to buy never use "wiki".
+
+def current(i):
+    """The picture that the item has now, or None."""
+    if i.get("photo"):
+        name = slug(re.sub(r"\.[a-z]+$", "", i["photo"], flags=re.I))
+        url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url&iiurlwidth=330&titles=" + urllib.parse.quote("File:" + i["photo"])
+        pick = lambda p: (p.get("imageinfo") or [{}])[0].get("thumburl")
+    elif i.get("wiki"):
+        name = slug(i["wiki"])
+        url = "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=330&titles=" + urllib.parse.quote(i["wiki"])
+        pick = lambda p: p.get("thumbnail", {}).get("source")
+    else:
+        return None
+    try:
+        if os.path.exists(f"pics/{name}.jpg"):
+            return Image.open(f"pics/{name}.jpg").convert("RGB")
+        return Image.open(io.BytesIO(get(pick(json.loads(get(url))["query"]["pages"][0])))).convert("RGB")
+    except Exception as e:
+        print("no picture:", i["id"], e)
+
+# Every new or changed item is LOOKED AT once. A wrong picture, or none, is replaced by one that passes, and if there is none, by a neutral drawing.
+# pics/seen.json remembers what was looked at. The choices go to $PICKS, and the workflow writes them into list.json.
+seen = json.load(open("pics/seen.json")) if os.path.exists("pics/seen.json") else {}
+key = lambda i: [i.get("look") or i["name"], i.get("photo") or i.get("wiki") or ""]
+picks = {}
+tries = json.load(open("pics/tries.json")) if os.path.exists("pics/tries.json") else {}
 for a in areas:
+    buy = a["id"] == "buy"
     for i in a["items"]:
-        if a["id"] == "buy":
+        if buy:   # the first picture of an article is often the wrong thing, a red T-shirt for a white one
             i.pop("wiki", None)
+        neutral = i.get("photo") in ("own-bag.jpg", "own-pin.jpg")   # nothing was found before: try again, 6 times at most
+        n = tries.get(i["id"], 0) if neutral else 0
+        if i.get("sure") or neutral and n >= 6 or not neutral and (i.get("photo", "").startswith("own-") or seen.get(i["id"]) == key(i)):
+            continue
+        import eye
+        look, im = key(i)[0], None if neutral else current(i)
+        if im:
+            sure, close, other = eye.score([eye.square(im)], look, buy)[0]
+            print(i["id"], "|", look, "|", sure, close, other)
+            # A picture that somebody chose may be unusual, so only a clearly wrong one goes.
+            if sure >= 0.3 or not i.get("photo") and close >= 0.25 and other not in eye.JUNK:
+                seen[i["id"]] = key(i)
+                continue
+        best = eye.find(get, look, buy)
+        if not best:
+            tries[i["id"]] = n + 1
+        print(i["id"], "->", best)
+        i.pop("wiki", None)
+        i["photo"] = picks[i["id"]] = best[0] if best else ("own-bag.jpg" if buy else "own-pin.jpg")
+        seen[i["id"]] = key(i)
+ids = {i["id"] for i in items}
+json.dump({k: v for k, v in seen.items() if k in ids}, open("pics/seen.json", "w"), ensure_ascii=False, indent=0)
+json.dump({k: v for k, v in tries.items() if k in ids}, open("pics/tries.json", "w"))
+json.dump(picks, open(os.environ.get("PICKS", "/tmp/picks.json"), "w"), ensure_ascii=False)
+
 photos = {slug(re.sub(r"\.[a-z]+$", "", i["photo"], flags=re.I)): i["photo"] for i in items if i.get("photo")}
 titles = sorted({i["wiki"] for i in items if i.get("wiki") and not i.get("photo")})
 missing = [t for t in titles if not os.path.exists(f"pics/{slug(t)}.jpg")]
@@ -60,46 +111,11 @@ for name, file in photos.items():
     time.sleep(2)
 keep = {slug(t) for t in titles} | set(photos)
 for f in os.listdir("pics"):
-    if f.endswith(".jpg") and f[:-4] not in keep:
+    if f.endswith(".jpg") and f[:-4] not in keep and not f.startswith("own-"):
         os.remove("pics/" + f)
 have = sorted(f[:-4] for f in os.listdir("pics") if f.endswith(".jpg"))
 json.dump(have, open("pics/index.json", "w"))
 print(len(have), "of", len(keep), "pictures")
-
-# "look" says in plain words what the picture must show. The search only offers choices, numbered, in pics/choose/<item id>.jpg, with the file names in <item id>.json.
-# Somebody looks at them and writes the right name into "photo". Until then the item has no picture: none is better than a wrong one.
-os.makedirs("pics/choose", exist_ok=True)
-open_ids = {i["id"]: i["look"] for i in items if i.get("look") and not i.get("photo")}
-for i, look in open_ids.items():
-    note = f"pics/choose/{i}.json"
-    if os.path.exists(note) and json.load(open(note))["look"] == look:
-        continue
-    url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=330&gsrsearch=" + urllib.parse.quote(look + " filetype:bitmap")
-    pages = []
-    for wait in (5, 20, 45, 0):   # the search is often "too busy", and then it answers with no pages
-        raw = get(url)
-        pages = sorted(json.loads(raw).get("query", {}).get("pages", []), key=lambda p: p["index"]) if raw else []
-        if pages:
-            break
-        print("no choices yet:", look, (raw or b"")[:200])
-        time.sleep(wait)
-    if not pages:
-        continue
-    sheet, names = Image.new("RGB", (4 * 230, 3 * 250), "white"), {}
-    for p in pages:
-        data = get(p["imageinfo"][0]["thumburl"])
-        time.sleep(1)
-        if not data:
-            continue
-        n = len(names); x, y = n % 4 * 230, n // 4 * 250
-        sheet.paste(ImageOps.fit(Image.open(io.BytesIO(data)).convert("RGB"), (216, 216), Image.LANCZOS, centering=(0.5, 0.4)), (x + 7, y + 4))
-        ImageDraw.Draw(sheet).text((x + 10, y + 222), str(n + 1), fill="black", font=ImageFont.load_default(20))
-        names[str(n + 1)] = p["title"].split(":", 1)[1]
-    sheet.save(f"pics/choose/{i}.jpg", quality=80)
-    json.dump({"look": look, "photo": names}, open(note, "w"), ensure_ascii=False, indent=1)
-for f in os.listdir("pics/choose"):
-    if f.rsplit(".", 1)[0] not in open_ids:
-        os.remove("pics/choose/" + f)
 
 # The wide picture of an area comes from its "cover". To change one, change the name and delete covers/<area id>.jpg.
 for a in json.load(open("list.json"))["areas"]:
