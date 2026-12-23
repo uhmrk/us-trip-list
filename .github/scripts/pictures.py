@@ -1,5 +1,5 @@
 import io, json, os, re, time, urllib.parse, urllib.request
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 UA = {"User-Agent": "us-trip-list/1.0 (https://github.com/uhmrk/us-trip-list)"}
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")   # the widget makes the same name
@@ -17,7 +17,13 @@ def save(data, name):
     im.save(f"pics/{name}.jpg", quality=80, optimize=True)
 
 os.makedirs("pics", exist_ok=True)
-items = [i for a in json.load(open("list.json"))["areas"] for i in a["items"]]
+areas = json.load(open("list.json"))["areas"]
+items = [i for a in areas for i in a["items"]]
+# The first picture of an article is often the wrong thing (a red T-shirt for a white one). So things to buy never use "wiki".
+for a in areas:
+    for i in a["items"]:
+        if a["id"] == "buy":
+            i.pop("wiki", None)
 photos = {slug(re.sub(r"\.[a-z]+$", "", i["photo"], flags=re.I)): i["photo"] for i in items if i.get("photo")}
 titles = sorted({i["wiki"] for i in items if i.get("wiki") and not i.get("photo")})
 missing = [t for t in titles if not os.path.exists(f"pics/{slug(t)}.jpg")]
@@ -57,6 +63,32 @@ for f in os.listdir("pics"):
 have = sorted(f[:-4] for f in os.listdir("pics") if f.endswith(".jpg"))
 json.dump(have, open("pics/index.json", "w"))
 print(len(have), "of", len(keep), "pictures")
+
+# "look" says in plain words what the picture must show. The search only offers choices, numbered, in pics/choose/<item id>.jpg, with the file names in <item id>.json.
+# Somebody looks at them and writes the right name into "photo". Until then the item has no picture: none is better than a wrong one.
+os.makedirs("pics/choose", exist_ok=True)
+open_ids = {i["id"]: i["look"] for i in items if i.get("look") and not i.get("photo")}
+for i, look in open_ids.items():
+    note = f"pics/choose/{i}.json"
+    if os.path.exists(note) and json.load(open(note))["look"] == look:
+        continue
+    raw = get("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=330&gsrsearch=" + urllib.parse.quote(look + " filetype:bitmap"))
+    pages = sorted(json.loads(raw).get("query", {}).get("pages", []), key=lambda p: p["index"]) if raw else []
+    sheet, names = Image.new("RGB", (4 * 230, 3 * 250), "white"), {}
+    for p in pages:
+        data = get(p["imageinfo"][0]["thumburl"])
+        time.sleep(1)
+        if not data:
+            continue
+        n = len(names); x, y = n % 4 * 230, n // 4 * 250
+        sheet.paste(ImageOps.fit(Image.open(io.BytesIO(data)).convert("RGB"), (216, 216), Image.LANCZOS, centering=(0.5, 0.4)), (x + 7, y + 4))
+        ImageDraw.Draw(sheet).text((x + 10, y + 222), str(n + 1), fill="black", font=ImageFont.load_default(20))
+        names[str(n + 1)] = p["title"].split(":", 1)[1]
+    sheet.save(f"pics/choose/{i}.jpg", quality=80)
+    json.dump({"look": look, "photo": names}, open(note, "w"), ensure_ascii=False, indent=1)
+for f in os.listdir("pics/choose"):
+    if f.rsplit(".", 1)[0] not in open_ids:
+        os.remove("pics/choose/" + f)
 
 # The wide picture of an area comes from its "cover". To change one, change the name and delete covers/<area id>.jpg.
 for a in json.load(open("list.json"))["areas"]:
