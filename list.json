@@ -3,7 +3,7 @@
 {"id":"airspace","name":"National Air and Space Museum","short":"Air & Space Museum","note":"On the Mall, for Apollo 11 and the Wright Flyer","zone":"mall","wiki":"National Air and Space Museum"},
 {"id":"archives","name":"National Archives","note":"The original Declaration","zone":"mall","wiki":"National Archives Building"},
 {"id":"nathist","name":"Natural History Museum","short":"Natural History","zone":"mall","wiki":"National Museum of Natural History"},
-{"id":"whitehouse","name":"White House","short":"White House exterior","note":"Exterior","zone":"mall","wiki":"White House"},
+{"id":"whitehouse","name":"White House","short":"White House exterior","note":"Exterior","zone":"mall","photo":"WhiteHouseSouthFacade.JPG"},
 {"id":"monument","name":"Washington Monument","zone":"mall","done":true,"wiki":"Washington Monument"},
 {"id":"pools","name":"Reflecting pools","zone":"mall","done":true,"wiki":"Lincoln Memorial Reflecting Pool"},
 {"id":"onyourleft","name":"“On your left” spot","short":"\"On your left\" spot","note":"Captain America","zone":"mall","done":true,"photo":"Friday evening, 6 November 2020 George Washington Monument Grounds, National Mall, NW, Washington DC IMG 9209 (50598489383).jpg"},
@@ -23,7 +23,7 @@
 {"id":"comicphl","name":"Comic shop","short":"Old City comic shop","note":"Old City","zone":"old","photo":"Comic Relief Berkeley.jpg"},
 {"id":"franklin","name":"Franklin Institute","note":"Hands-on science and engineering","zone":"center","wiki":"Franklin Institute"},
 {"id":"rockysteps","name":"Rocky Steps","note":"Quick stop by the Philadelphia Museum of Art","zone":"center","wiki":"Rocky Steps"},
-{"id":"christmasphl","name":"Christmas Village","note":"Optional, LOVE Park and City Hall","zone":"center","look":"Christmas Village Philadelphia"},
+{"id":"christmasphl","name":"Christmas Village","note":"Optional, LOVE Park and City Hall","zone":"center","photo":"ChristmasVillage PHL Atmosphere Credit DaveLakatos.jpg"},
 {"id":"sixers","name":"Sixers game","zone":"stad","wiki":"Xfinity Mobile Arena"},
 {"id":"eagles","name":"Eagles game","short":"Eagles game, maybe","note":"Only if the group wants it and it works out","zone":"stad","wiki":"Lincoln Financial Field"},
 {"id":"battleship","name":"Battleship New Jersey","note":"Camden","zone":"far","wiki":"USS New Jersey (BB-62)"},
@@ -31,7 +31,7 @@
 ]},
 {"id":"snow","cover":"Snow covered mountains in Keystone Ski Resort (Unsplash).jpg","at":[41.05,-75.35],"name":"Snow stop","tab":"Snow","near":"Tannersville, Pennsylvania","items":[
 {"id":"lodge","name":"Cozy lodge night","note":"Poconos, or somewhere else with the same feel","photo":"Log house in Anchorage Alaska sits up in deep crisp snow, around Christmas.jpg"},
-{"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","look":"snow tubing hill"},
+{"id":"tubing","name":"Snow tubing or skiing","short":"Tubing or skiing","note":"Check it’s open before booking","photo":"Snow-Filled Fun in Medford (15372711759).jpg"},
 {"id":"outlets","name":"Pocono Premium Outlets","short":"Pocono Outlets","photo":"Woodbury Common Premium Outlets Hudson Valley District.jpg"},
 {"id":"mohegan","name":"Mohegan Pennsylvania","wiki":"Mohegan Pennsylvania"}
 ]},
