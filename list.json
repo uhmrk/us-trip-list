@@ -94,6 +94,7 @@
 {"id":"dnb","name":"Dave & Buster’s","short":"Dave & Buster's","zone":"fun","note":"Any branch. There’s one in Times Square","photo":"New York at night (7397110460).jpg"}
 ]},
 {"id":"buy","cover":"Christmas market lights over the stalls at night in Salzburg (December 2026).jpg","name":"To buy","tab":"To buy","zones":[{"id":"fun","name":"Fun for me"},{"id":"gear","name":"Gear for me"},{"id":"wear","name":"Clothes for me"},{"id":"teach","name":"Teacher gifts"},{"id":"gifts","name":"Other gifts"},{"id":"pods","name":"AirPods care"}],"items":[
+{"id":"buy-david","name":"David Protein products","note":"Try a protein bar first; milkshakes or frozen dessert optional","zone":"fun"},
 {"id":"buy-tonys","name":"Tony’s bars","short":"Tony's bars","zone":"fun","photo":"Tony's Chocolonely 01.jpg"},
 {"id":"buy-doom","name":"Doctor Doom LEGO","note":"Bust, or a cool set","zone":"fun","photo":"Lego Color Bricks.jpg"},
 {"id":"buy-doomstuff","name":"Doctor Doom stuff","note":"Comics, figures, merch","zone":"fun","photo":"own-comics.jpg"},
@@ -108,6 +109,7 @@
 {"id":"buy-kisses","name":"Big bag of Hershey’s Kisses","short":"Kisses bag, teacher","note":"For the other teacher","zone":"teach","photo":"Hershey's Kisses and Cherry Cordial Creme Kisses.jpg"},
 {"id":"buy-chocolates","name":"Chocolates","short":"Chocolates, piano teacher","note":"For your piano teacher","zone":"teach","photo":"Chocolates(English New year greeting in Tamil Language)Tamil Nadu162.jpg"},
 {"id":"buy-piano","name":"Small NYC piano souvenir","short":"NYC piano souvenir","note":"For your piano teacher","zone":"teach","photo":"Steinway Vienna 002.JPG"},
+{"id":"buy-owala-gift","name":"Owala bottle","note":"For your girlfriend; color and model undecided","zone":"gifts"},
 {"id":"buy-tilbury","name":"Charlotte Tilbury","short":"Charlotte Tilbury","note":"For your girlfriend","zone":"gifts","photo":"own-lipstick.jpg"},
 {"id":"buy-jellycat","name":"American-themed Jellycat","short":"American Jellycat","note":"If you see a good one","zone":"gifts","photo":"Unicorn-themed backpack and animal toys.jpg"},
 {"id":"buy-distilled","name":"Distilled water","note":"For cleaning the AirPods","zone":"pods","photo":"HK Soft drink pre-packed plastic bottles Watson's Distilled Water April 2019 SSG 04.jpg"},
