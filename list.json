@@ -99,7 +99,7 @@
 {"id":"buy-doom","name":"Doctor Doom LEGO","note":"Bust, or a cool set","zone":"fun","photo":"Lego Color Bricks.jpg"},
 {"id":"buy-doomstuff","name":"Doctor Doom stuff","note":"Comics, figures, merch","zone":"fun","photo":"own-comics.jpg"},
 {"id":"buy-aimerch","name":"AI merch","note":"If you find any","zone":"fun","photo":"own-ai-merch.jpg"},
-{"id":"buy-owala","name":"Black Owala FreeSip Sway","short":"Black Owala, 1 L","note":"Around 1 L","zone":"gear","photo":"own-black-bottle.jpg"},
+{"id":"buy-owala","done":true,"name":"Black Owala FreeSip Sway","short":"Black Owala, 1 L","note":"Around 1 L","zone":"gear","photo":"own-black-bottle.jpg"},
 {"id":"buy-powerbank","name":"Magnetic power bank","short":"Slim power bank","note":"Super thin","zone":"gear","photo":"2023 Powerbank Green Cell PowerPlay 20 (2).jpg"},
 {"id":"buy-paperlike","name":"Paperlike for the 13-inch iPad","short":"Paperlike, if needed","note":"Only if you don’t like the ESR","zone":"gear","photo":"Wikipedia on iPad Pro.jpg"},
 {"id":"buy-boxers","name":"Boxers","zone":"wear","photo":"own-boxers.jpg"},
@@ -112,7 +112,7 @@
 {"id":"buy-owala-gift","name":"Owala bottle","note":"For your girlfriend; color and model undecided","zone":"gifts","photo":"Ampolla Folrada de Pauma.png"},
 {"id":"buy-tilbury","name":"Charlotte Tilbury","short":"Charlotte Tilbury","note":"For your girlfriend","zone":"gifts","photo":"own-lipstick.jpg"},
 {"id":"buy-jellycat","name":"American-themed Jellycat","short":"American Jellycat","note":"If you see a good one","zone":"gifts","photo":"Unicorn-themed backpack and animal toys.jpg"},
-{"id":"buy-distilled","name":"Distilled water","note":"For cleaning the AirPods","zone":"pods","photo":"HK Soft drink pre-packed plastic bottles Watson's Distilled Water April 2019 SSG 04.jpg"},
+{"id":"buy-distilled","done":true,"name":"Distilled water","note":"For cleaning the AirPods","zone":"pods","photo":"HK Soft drink pre-packed plastic bottles Watson's Distilled Water April 2019 SSG 04.jpg"},
 {"id":"buy-bioderma","name":"Bioderma micellar water","short":"Bioderma water","note":"For cleaning the AirPods","zone":"pods","photo":"Cosmetic Bag made of PLA-Blend Bio-Flex.jpg"},
 {"id":"buy-brush","name":"Soft kids’ toothbrush","short":"Soft kids toothbrush","note":"For cleaning the AirPods","zone":"pods","photo":"Toothbrush x3 20050716 002.jpg"}
 ]}
