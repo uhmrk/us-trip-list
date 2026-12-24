@@ -84,7 +84,10 @@
 {"id":"wingstop","name":"Wingstop","zone":"food","photo":"Wingstop Exterior Night.jpg"},
 {"id":"panera","name":"Panera Bread","zone":"food","photo":"Panera Bread restaurant Cherry Street Tulsa OK 2025-07-20 08-18-35.jpg"},
 {"id":"olivegarden","name":"Olive Garden","zone":"food","photo":"Olive Garden - October 2023 - Sarah Stierch 01.jpg"},
-{"id":"cheesecakefactory","name":"The Cheesecake Factory","zone":"food","done":true,"photo":"Cheesecake Factory Restaurant.jpg"},
+{"id":"cheesecakefactory","name":"The Cheesecake Factory","zone":"food","done":true,"photo":"Cheesecake Factory Restaurant.jpg"},{"id":"chickfila","name":"Chick-fil-A","zone":"food","wiki":"Chick-fil-A"},
+{"id":"popeyes","name":"Popeyes","zone":"food","wiki":"Popeyes"},
+{"id":"innout","name":"In-N-Out Burger","zone":"food","wiki":"In-N-Out Burger"},
+
 {"id":"basspro","name":"Bass Pro Shops","note":"Any branch that’s convenient on the drive","zone":"shops","photo":"BassPro1.jpg"},
 {"id":"popmart","name":"POP MART","note":"Any branch, such as Fifth Avenue or Rockefeller","zone":"shops","photo":"Labubu Pop Mart store in New York City.jpg"},
 {"id":"round1","name":"Round1 arcade","note":"Any branch. There’s one in central Philly","zone":"fun","photo":"ROUND1 STADIUM Joto-Hanaten store.jpg"},
