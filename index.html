@@ -4,31 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#33243a">
+<meta name="theme-color" content="#111113">
 <title>US trip</title>
 <style>
-/* The same sand as the widget: a dry dune by day, a desert sunset at night, brightest around sunrise and sunset. */
-:root{--a:#33243a;--b:#623845;--c:#8e5148;--ink:#fcebdd;--soft:#ebd0c2;--fill:#fcebdd29;--panel:#2e1b2a4d;--line:#fcebdd2e;--gold:#f6c79b;--on:#43261f;--sel:#f6c79b;--onsel:#43261f;color-scheme:dark}
-:root.day{--a:#f3e9da;--b:#ecddc8;--c:#e4d2b8;--ink:#3b2a20;--soft:#6a5546;--fill:#fffbf4b8;--panel:#fffbf473;--line:#3b2a2024;--gold:#7a2e3a;--on:#fff6ec;--sel:#7a2e3a;--onsel:#fff6ec;color-scheme:light}
-:root.glow{--a:#452b4b;--b:#7a4350;--c:#9c5a4a}
+/* The same clean look as the widget: white by day, near black at night, one touch of burgundy. */
+:root{--a:#111113;--ink:#f5f5f7;--soft:#a1a1aa;--fill:#2a2a2f;--panel:none;--line:#ffffff24;--gold:#f0b8b0;--on:#2a1216;--sel:#f0b8b0;--onsel:#2a1216;color-scheme:dark}
+:root.day{--a:#fff;--ink:#17171a;--soft:#63636b;--fill:#ececef;--panel:none;--line:#0000001a;--gold:#7a2e3a;--on:#fff;--sel:#7a2e3a;--onsel:#fff;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--a)}
 body{margin:0;color:var(--ink);font:17px/1.35 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--a),var(--b) 50%,var(--c))}
 .w{max-width:760px;margin:auto;padding-inline:16px}
 header{padding:max(28px,env(safe-area-inset-top)) 0 16px}
-.clocks{display:flex;justify-content:space-between;align-items:flex-end;padding-inline:4px;font-variant-numeric:tabular-nums}
-.clocks span{display:block;font-size:15px;font-weight:500;color:var(--soft)}
-.clocks b{font-size:clamp(26px,8vw,36px);line-height:1.2;font-weight:600;white-space:nowrap}.clocks div{flex:1}.clocks div+div{border-left:1.5px solid var(--line);padding-left:16px}
-.clocks span{color:var(--ink);font-weight:600}
+.clocks{padding-inline:4px;font-variant-numeric:tabular-nums}.clocks div{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.clocks span{font-size:17px;font-weight:500}.clocks b{font-size:30px;line-height:1.2;font-weight:700;white-space:nowrap}
 .bar{height:6px;border-radius:3px;background:var(--line);margin:18px 4px 8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 #sum{margin:0 4px 16px;font-size:15px;color:var(--soft)}
 .ask{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;background:var(--gold);color:var(--on);font-weight:700;text-decoration:none}
 nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--a) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 nav .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none;scroll-behavior:smooth}
-nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:var(--fill);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;transition:background .25s,color .25s,transform .15s}
-nav a.on{background:var(--sel);color:var(--onsel)}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 8px;color:var(--soft);text-decoration:none;font-weight:500;font-size:16px;box-shadow:inset 0 -2px transparent;transition:color .25s,box-shadow .25s,transform .15s}
+nav a.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px var(--gold)}
 nav a:active,.near:active,.ask:active,.pic:active{transform:scale(.95)}
 section{position:relative;padding-top:24px}
 /* The wide picture of the city. It fades into the ground, so it has no edge. */
@@ -38,7 +34,7 @@ section.has{padding-top:182px;margin-top:20px}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-inline:4px;margin-bottom:12px}
 h2{font-size:28px;line-height:1.1;margin:0}h3{font-size:18px;margin:0}
 .n{color:var(--gold);font-weight:600}
-.card{background:var(--panel);border-radius:24px;padding:10px 16px 6px;margin-bottom:12px}
+.card{padding:10px 4px 6px;margin-bottom:12px}
 .zone{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
 .near,.pic{transition:transform .15s}
 .near{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:var(--fill);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
@@ -71,7 +67,7 @@ footer{padding-block:16px 40px;color:var(--soft);font-size:15px;text-align:cente
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clock=()=>{const now=new Date(),z={timeZone:'Asia/Nicosia'},time=o=>now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',...o}),day=o=>now.toLocaleDateString('en-US',{weekday:'short',...o});
   $('t1').textContent=time();$('t2').textContent=time(z);$('d1').textContent='Here, '+day();$('d2').textContent='Limassol, '+day(z);
-  const m=now.getHours()*60+now.getMinutes(),near=x=>Math.abs(m-x)<=45;document.documentElement.className=near(440)||near(1005)?'glow':m>=440&&m<1005?'day':''};
+  const m=now.getHours()*60+now.getMinutes(),on=m>=440&&m<1005;document.documentElement.className=on?'day':'';document.querySelector('meta[name=theme-color]').content=on?'#ffffff':'#111113'};
 clock();setInterval(clock,10000);
 // Ticks are shared with the widget: id: [1 done or 0 not, time of the tap]. The latest tap wins, on either side.
 const TICKS='https://limassol-us-trip.netlify.app/api/ticks';
