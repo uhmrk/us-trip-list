@@ -130,6 +130,27 @@ for a in json.load(open("list.json"))["areas"]:
     else:
         print("no cover:", a["cover"])
 
+# The tiles of the widget are larger, so they get their own copy, w/tile-<name>.jpg, from a larger original.
+os.makedirs("w", exist_ok=True)
+def tile(name, title, wiki):
+    out = f"w/tile-{name}.jpg"
+    if name not in have or os.path.exists(out):
+        return
+    data = None
+    if not name.startswith("own-"):
+        host, what = ("en.wikipedia", "&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&titles=" + urllib.parse.quote(title)) if wiki else ("commons.wikimedia", "&prop=imageinfo&iiprop=url&iiurlwidth=500&titles=" + urllib.parse.quote("File:" + title))
+        raw = get(f"https://{host}.org/w/api.php?action=query&format=json&formatversion=2" + what)
+        p = json.loads(raw)["query"]["pages"][0] if raw else {}
+        url = p.get("thumbnail", {}).get("source") if wiki else (p.get("imageinfo") or [{}])[0].get("thumburl")
+        data = get(url) if url else None
+        time.sleep(1)
+    im = Image.open(io.BytesIO(data) if data else f"pics/{name}.jpg").convert("RGB")
+    ImageOps.fit(im, (330, 330), Image.LANCZOS, centering=(0.5, 0.4)).save(out, quality=62, optimize=True, progressive=True)
+for name, file in photos.items():
+    tile(name, file, False)
+for t in titles:
+    tile(slug(t), t, True)
+
 # w/ holds the light copies for the widget: just the pixels that it shows, so that a tap is quick.
 os.makedirs("w", exist_ok=True)
 small = {f"w/{n}.jpg": (f"pics/{n}.jpg", (120, 120), 72) for n in have}
@@ -141,5 +162,5 @@ for out, (src, size, q) in small.items():
             im = im.crop((0, 0, im.width, im.height * 11 // 15))
         im.resize(size, Image.LANCZOS).save(out, quality=q, optimize=True)
 for f in os.listdir("w"):
-    if f.endswith(".jpg") and "w/" + f not in small:
+    if f.endswith(".jpg") and "w/" + f not in small and not (f.startswith("tile-") and f[5:-4] in have):
         os.remove("w/" + f)
