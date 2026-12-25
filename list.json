@@ -16,7 +16,7 @@
 {"id":"tysonsapple","name":"Apple Tysons","short":"Apple Tysons","note":"The first Apple Store ever opened","zone":"tysons","wiki":"Tysons Corner Center"},
 {"id":"hazy","name":"Udvar-Hazy main museum","short":"Udvar-Hazy museum","zone":"tysons","done":true,"wiki":"Space Shuttle Discovery"}
 ]},
-{"id":"philly","cover":"Philadelphia from South Street Bridge July 2016 panorama 2.jpg","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","near":"Camden Waterfront, New Jersey"}],"items":[
+{"id":"philly","cover":"Philadelphia from South Street Bridge July 2016 panorama 2.jpg","at":[39.95,-75.16],"name":"Philly","tab":"Philly","zones":[{"id":"old","name":"Old City","face":"indhall","near":"Old City, Philadelphia"},{"id":"center","name":"Center City","near":"Center City, Philadelphia"},{"id":"stad","name":"Stadiums","near":"Xfinity Mobile Arena, Philadelphia"},{"id":"far","name":"Outside Philly","face":"kop","near":"Camden Waterfront, New Jersey"}],"items":[
 {"id":"oldcity","name":"Old City","note":"If you’re already there","zone":"old","wiki":"Old City, Philadelphia"},
 {"id":"indhall","name":"Independence Hall","note":"If you’re already there","zone":"old","wiki":"Independence Hall"},
 {"id":"bell","name":"Liberty Bell","note":"If you’re already there","zone":"old","wiki":"Liberty Bell"},
@@ -43,7 +43,7 @@
 {"id":"vista","name":"Niagara Power Vista","note":"If time allows","wiki":"Robert Moses Niagara Power Plant"},
 {"id":"cave","name":"Cave of the Winds","note":"Only if it’s open and conditions work","wiki":"Bridal Veil Falls (Niagara Falls)"}
 ]},
-{"id":"nyc","cover":"View of Empire State Building from Rockefeller Center New York City dllu.jpg","at":[40.75,-73.98],"name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","near":"Brooklyn, New York"}],"items":[
+{"id":"nyc","cover":"View of Empire State Building from Rockefeller Center New York City dllu.jpg","at":[40.75,-73.98],"name":"New York","tab":"NYC","zones":[{"id":"ts","name":"Times Square","near":"Times Square, New York"},{"id":"rock","name":"Fifth Avenue","near":"Rockefeller Center, New York"},{"id":"gc","name":"Grand Central","near":"Grand Central Terminal, New York"},{"id":"park","name":"Central Park","near":"Central Park, New York"},{"id":"west","name":"West Side","near":"Hudson Yards, New York"},{"id":"down","name":"Downtown","face":"washsq","near":"Washington Square Park, New York"},{"id":"out","name":"Brooklyn & NJ","face":"dream","near":"Brooklyn, New York"}],"items":[
 {"id":"timessq","name":"Times Square","zone":"ts","wiki":"Times Square"},
 {"id":"broadway","name":"Broadway","short":"Broadway show","note":"If a show fits","zone":"ts","wiki":"Broadway theatre"},
 {"id":"hershey","name":"Hershey’s Chocolate World","short":"Hershey's World","zone":"ts","photo":"Hershey Store in Times Square.tif"},
