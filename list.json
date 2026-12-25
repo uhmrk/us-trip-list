@@ -79,6 +79,7 @@
 {"id":"microcenter","name":"Micro Center","note":"Branches around DC, Philly and NYC","zone":"shops","photo":"Micro Center CIMG0781.JPG"},
 {"id":"costco","name":"Costco","zone":"shops","photo":"Costco Wholesale Club.jpg"},
 {"id":"target","name":"Target","zone":"shops","photo":"Entrance to Target department store (55024864114).jpg"},
+{"id":"uniqlo","name":"UNIQLO","zone":"shops","wiki":"Uniqlo"},
 {"id":"caesars","name":"Little Caesars","zone":"food","photo":"Fachada de Little Caesars en arco sur.jpg"},
 {"id":"crumbl","name":"Crumbl","zone":"food","photo":"Crumbl Cookies - December 2024 - Sarah Stierch 04.jpg"},
 {"id":"wingstop","name":"Wingstop","zone":"food","photo":"Wingstop Exterior Night.jpg"},
