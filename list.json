@@ -90,7 +90,7 @@
 {"id":"popeyes","name":"Popeyes","zone":"food","wiki":"Popeyes"},
 {"id":"innout","name":"In-N-Out Burger","zone":"food","wiki":"In-N-Out Burger"},
 {"id":"cheesesteaks","name":"Philly cheesesteaks","zone":"food","wiki":"Cheesesteak"},
-{"id":"deepdish","name":"Chicago-style deep dish pizza","short":"Deep dish pizza","zone":"food","look":"thick Chicago deep dish pizza with red tomato sauce on top"},
+{"id":"deepdish","name":"Chicago-style deep dish pizza","short":"Deep dish pizza","zone":"food","look":"thick Chicago deep dish pizza with red tomato sauce on top","photo":"own-pin.jpg"},
 
 {"id":"basspro","name":"Bass Pro Shops","note":"Any branch that’s convenient on the drive","zone":"shops","photo":"BassPro1.jpg"},
 {"id":"popmart","name":"POP MART","note":"Any branch, such as Fifth Avenue or Rockefeller","zone":"shops","photo":"Labubu Pop Mart store in New York City.jpg"},
