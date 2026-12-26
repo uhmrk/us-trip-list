@@ -62,7 +62,6 @@
 {"id":"viaduct","name":"Park Avenue Viaduct","zone":"gc","wiki":"Park Avenue Viaduct"},
 {"id":"metlife","name":"MetLife Building","zone":"gc","photo":"Walter Gropius photo MetLife Building fassade New York USA 2005-10-03.jpg"},
 {"id":"centralpark","name":"Central Park","note":"With Bethesda Terrace","zone":"park","wiki":"Central Park"},
-{"id":"imax70","name":"70mm IMAX","short":"70mm IMAX at Lincoln Sq","note":"AMC Lincoln Square, if a screening fits","zone":"park","photo":"UA iSQUARE Imax Theatre Interior.png"},
 {"id":"intrepid","name":"Intrepid Museum","zone":"west","wiki":"Intrepid Museum"},
 {"id":"bh","name":"B&H Photo Video","zone":"west","photo":"B & H Photo Storefront (48206485446).jpg"},
 {"id":"liberty","name":"Statue of Liberty","zone":"down","wiki":"Statue of Liberty"},
