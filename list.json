@@ -66,6 +66,8 @@
 {"id":"intrepid","name":"Intrepid Museum","zone":"west","wiki":"Intrepid Museum"},
 {"id":"bh","name":"B&H Photo Video","zone":"west","photo":"B & H Photo Storefront (48206485446).jpg"},
 {"id":"liberty","name":"Statue of Liberty","zone":"down","wiki":"Statue of Liberty"},
+{"id":"911memorial","name":"9/11 Memorial","zone":"down","wiki":"National September 11 Memorial & Museum"},
+{"id":"brooklynbridge","name":"Brooklyn Bridge","zone":"down","note":"Walk across towards DUMBO if time allows","wiki":"Brooklyn Bridge"},
 {"id":"washsq","name":"Washington Square Park","zone":"down","wiki":"Washington Square Park"},
 {"id":"sanctum","name":"The Sanctum","short":"Sanctum exterior","note":"Exterior","zone":"down","photo":"Carime bleecker.jpg","sure":true},
 {"id":"flatiron","name":"Flatiron Building","zone":"down","wiki":"Flatiron Building"},
