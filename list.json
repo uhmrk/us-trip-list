@@ -63,7 +63,7 @@
 {"id":"applegc","name":"Apple Grand Central","zone":"gc","wiki":"Grand Central Terminal"},
 {"id":"viaduct","name":"Park Avenue Viaduct","zone":"gc","wiki":"Park Avenue Viaduct"},
 {"id":"metlife","name":"MetLife Building","zone":"gc","photo":"Walter Gropius photo MetLife Building fassade New York USA 2005-10-03.jpg"},
-{"id":"fluffies-nyc","name":"Fluffies Hot Chicken","note":"Any NYC branch; Midtown at 171 Madison Avenue","zone":"gc","look":"Fluffies Hot Chicken NYC restaurant storefront"},
+{"id":"fluffies-nyc","name":"Fluffies Hot Chicken","note":"Any NYC branch; Midtown at 171 Madison Avenue","zone":"gc","look":"Fluffies Hot Chicken NYC restaurant storefront","photo":"Century Building restaurant storefront.jpg"},
 {"id":"centralpark","name":"Central Park","note":"With Bethesda Terrace","zone":"park","wiki":"Central Park"},
 {"id":"levain-nyc","name":"Levain Bakery cookies","short":"Levain cookies","note":"Any NYC branch; original bakery at West 74th Street","zone":"park","wiki":"Levain Bakery"},
 {"id":"intrepid","name":"Intrepid Museum","zone":"west","wiki":"Intrepid Museum"},
