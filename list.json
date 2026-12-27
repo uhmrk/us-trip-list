@@ -55,6 +55,7 @@
 {"id":"lego5","name":"LEGO flagship","short":"LEGO on Fifth Avenue","note":"Fifth Avenue","zone":"rock","photo":"Lego Store, Rockefeller Center (7175077586).jpg"},
 {"id":"fao","name":"FAO Schwarz","note":"If looking for a gift","zone":"rock","photo":"FAO Schwarz (51396507265).jpg"},
 {"id":"apple5","name":"Apple Fifth Avenue","zone":"rock","wiki":"Apple Fifth Avenue"},
+{"id":"citizen5","name":"Citizen flagship store","short":"Citizen Fifth Avenue","note":"605 Fifth Avenue, near Rockefeller Center","zone":"rock","wiki":"Citizen Watch"},
 {"id":"gct","name":"Grand Central Terminal","zone":"gc","wiki":"Grand Central Terminal"},
 {"id":"whisper","name":"Whispering Gallery","note":"Inside Grand Central","zone":"gc","photo":"Whispering Gallery.jpg"},
 {"id":"summit","name":"SUMMIT One Vanderbilt","zone":"gc","wiki":"One Vanderbilt"},
