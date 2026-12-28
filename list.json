@@ -113,6 +113,7 @@
 {"id":"buy-aimerch","name":"AI merch","note":"If you find any","zone":"fun","photo":"own-ai-merch.jpg"},
 {"id":"buy-owala","done":true,"name":"Black Owala FreeSip Sway","short":"Black Owala, 1 L","note":"Around 1 L","zone":"gear","photo":"own-black-bottle.jpg"},
 {"id":"buy-powerbank","name":"Magnetic power bank","short":"Slim power bank","note":"Super thin","zone":"gear","photo":"2023 Powerbank Green Cell PowerPlay 20 (2).jpg"},
+{"id":"buy-travel-bottles","name":"Empty travel-size bottles","note":"Refillable bottles, 100 mL or smaller","zone":"gear","look":"Small empty refillable travel toiletry bottles"},
 {"id":"buy-paperlike","name":"Paperlike for the 13-inch iPad","short":"Paperlike, if needed","note":"Only if you don’t like the ESR","zone":"gear","photo":"Wikipedia on iPad Pro.jpg"},
 {"id":"buy-boxers","name":"Boxers","zone":"wear","photo":"own-boxers.jpg"},
 {"id":"buy-socks","name":"Socks","zone":"wear","photo":"HandKnittedWhiteLaceSock.jpg"},
